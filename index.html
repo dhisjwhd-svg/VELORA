@@ -3,14 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <title>My Portfolio</title>
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="A personal corner for projects, interests, and things worth keeping.">
+  <title>moonflower — personal index</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
-    html, body { width: 100%; min-height: 100%; margin: 0; }
-    body { min-height: 100svh; background: #fff; }
+    :root{--paper:#f4f1eb;--ink:#171714;--muted:#77756e;--line:rgba(23,23,20,.17);--accent:#a94f3c;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"DM Mono",monospace}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .grain{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E")}
+    .shell{width:min(1180px,calc(100% - 64px));margin:auto}
+    .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2}
+    .brand{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .brand-mark{width:25px;height:25px}
+    .top-note,.nav a,.eyebrow,.index,.meta,.footer-note{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase}
+    .top-note{color:var(--muted)}
+    .nav{display:flex;gap:30px}
+    .nav a{color:#55534d;transition:color .2s}
+    .nav a:hover{color:var(--accent)}
+    .hero{min-height:680px;padding:96px 0 74px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+    .eyebrow{color:var(--accent);display:flex;align-items:center;gap:12px}
+    .eyebrow:before{content:"";width:27px;height:1px;background:var(--accent)}
+    h1{font:500 clamp(66px,9.2vw,130px)/.91 var(--serif);letter-spacing:-.075em;margin:30px 0 28px;max-width:700px}
+    h1 em{color:var(--accent);font-weight:500}
+    .hero-copy{font-size:15px;line-height:1.8;color:#66635d;max-width:380px;margin:0}
+    .hero-bottom{display:flex;align-items:center;gap:22px;margin-top:42px}
+    .text-link{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:8px;transition:color .2s,border-color .2s}
+    .text-link:hover{color:var(--accent);border-color:var(--accent)}
+    .hero-art{height:440px;position:relative;display:flex;align-items:center;justify-content:center}
+    .art-frame{position:absolute;inset:20px 12px 20px 42px;border:1px solid var(--line);transform:rotate(3deg)}
+    .art-inner{position:absolute;inset:0 42px 0 0;background:#e5dfd4;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .art-caption{position:absolute;bottom:22px;left:22px;font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#716c62}
+    .sun{position:absolute;width:245px;height:245px;border-radius:50%;background:#c77a62;top:53px;right:54px;opacity:.9}
+    .orbit{position:absolute;width:340px;height:340px;border:1px solid rgba(23,23,20,.34);border-radius:50%;transform:rotate(-26deg) scaleY(.42)}
+    .orbit.two{width:390px;height:390px;transform:rotate(48deg) scaleY(.42)}
+    .flower{position:relative;width:190px;height:190px;z-index:1;animation:drift 9s ease-in-out infinite}
+    .flower path{fill:#f4f1eb;stroke:#26251f;stroke-width:1.2}
+    .flower circle{fill:#a94f3c}
+    .art-stamp{position:absolute;top:22px;left:20px;width:62px;height:62px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font:9px var(--mono);text-align:center;line-height:1.4;transform:rotate(-12deg)}
+    .side-number{position:absolute;right:0;top:50%;writing-mode:vertical-rl;font:9px var(--mono);letter-spacing:.15em;color:var(--muted)}
+    .section{padding:88px 0;border-top:1px solid var(--line)}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:38px}
+    .section-head h2{font:500 clamp(38px,5vw,62px)/1 var(--serif);letter-spacing:-.055em;margin:13px 0 0}
+    .section-head p{font:11px var(--mono);color:var(--muted);margin:0 0 5px}
+    .work-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:18px}
+    .work-card{min-height:330px;border:1px solid var(--line);position:relative;overflow:hidden;padding:25px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s,background .35s}
+    .work-card:hover{transform:translateY(-5px)}
+    .work-card.feature{background:#dedbd2}
+    .work-card.secondary{background:#e9e5dc}
+    .work-card .index{color:#716d64}
+    .work-card h3{font:500 clamp(32px,4vw,52px)/.98 var(--serif);letter-spacing:-.05em;margin:0;max-width:400px}
+    .work-card p{font-size:12px;line-height:1.7;color:#68645c;max-width:330px;margin:12px 0 0}
+    .work-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .round-arrow{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:18px;transition:background .2s,color .2s}
+    .work-card:hover .round-arrow{background:var(--ink);color:var(--paper)}
+    .mini-visual{position:absolute;right:25px;top:35px;width:38%;height:52%;opacity:.72}
+    .mini-visual svg{width:100%;height:100%}
+    .secondary .mini-visual{width:42%;height:55%;right:12px;top:38px}
+    .interests{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+    .interest{min-height:150px;padding:20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;transition:background .25s}
+    .interest:hover{background:#e9e5dc}
+    .interest .n{font:9px var(--mono);color:var(--accent)}
+    .interest strong{font:500 23px var(--serif);letter-spacing:-.03em}
+    .interest small{font:9px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+    .closing{padding:92px 0 76px;background:#1d1d19;color:var(--paper);margin-top:20px}
+    .closing-inner{display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+    .closing h2{font:500 clamp(48px,8vw,94px)/.95 var(--serif);letter-spacing:-.07em;margin:18px 0 0;max-width:650px}
+    .closing h2 em{color:#d28b72}
+    .closing .eyebrow{color:#d28b72}
+    .closing .eyebrow:before{background:#d28b72}
+    .social{font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid rgba(244,241,235,.5);padding-bottom:9px;white-space:nowrap}
+    footer{padding:22px 0;display:flex;justify-content:space-between;gap:15px;color:#bcb8ae;background:#1d1d19;border-top:1px solid rgba(244,241,235,.18)}
+    .footer-note{font-size:9px;letter-spacing:.1em}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+    .reveal.visible{opacity:1;transform:none}
+    @keyframes drift{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(4deg)}}
+    @media(max-width:760px){
+      .shell{width:min(100% - 36px,560px)}
+      .topbar{height:66px}.top-note{display:none}.nav{gap:16px}.nav a{font-size:9px}
+      .hero{min-height:auto;padding:68px 0 55px;grid-template-columns:1fr;gap:25px}
+      h1{font-size:clamp(68px,17vw,100px);margin:25px 0}
+      .hero-art{height:320px;margin:0 8px 0 0}
+      .art-inner{right:22px}.sun{width:180px;height:180px;top:38px;right:35px}
+      .orbit{width:260px;height:260px}.orbit.two{width:300px;height:300px}.flower{width:150px;height:150px}
+      .side-number{right:-2px}
+      .section{padding:64px 0}.section-head{align-items:flex-start;gap:18px;flex-direction:column}
+      .work-grid{grid-template-columns:1fr}.work-card{min-height:290px}.mini-visual{width:36%;height:46%}
+      .interests{grid-template-columns:repeat(2,1fr)}.interest{min-height:125px;padding:16px}.interest strong{font-size:21px}
+      .closing{padding:68px 0 55px}.closing-inner{align-items:flex-start;flex-direction:column}.closing h2{font-size:clamp(52px,13vw,76px)}
+      footer{flex-direction:column}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
   </style>
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="moonflower home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c4 5 4 8 0 13-4-5-4-8 0-13Zm13 13c-5 4-8 4-13 0 5-4 8-4 13 0ZM16 29c-4-5-4-8 0-13 4 5 4 8 0 13ZM3 16c5-4 8-4 13 0-5 4-8 4-13 0Z" fill="none" stroke="currentColor" stroke-width="1.25"/><circle cx="16" cy="16" r="2.3" fill="#a94f3c"/></svg>
+      <span>moonflower</span>
+    </a>
+    <span class="top-note">A personal index · Est. 2026</span>
+    <nav class="nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#interests">Interests</a><a href="#contact">Find me</a></nav>
+  </header>
+
+  <main id="top">
+    <section class="shell hero">
+      <div class="hero-text reveal">
+        <div class="eyebrow">A little corner of the internet</div>
+        <h1>Things I<br>make &amp; <em>keep.</em></h1>
+        <p class="hero-copy">A personal collection of projects, curiosities, and little pieces of inspiration. Always changing, never quite finished.</p>
+        <div class="hero-bottom"><a class="text-link" href="#work">Explore the collection ↘</a><span class="top-note">Scroll to wander</span></div>
+      </div>
+      <div class="hero-art reveal" aria-label="Abstract flower illustration">
+        <div class="art-frame"></div>
+        <div class="art-inner">
+          <div class="art-stamp">PERSONAL<br>EDITION<br>№ 001</div>
+          <div class="sun"></div><div class="orbit"></div><div class="orbit two"></div>
+          <svg class="flower" viewBox="0 0 200 200" role="img" aria-label="Minimal four-petal flower">
+            <path d="M100 99C49 79 52 29 83 24c22-4 29 25 17 75ZM101 99c20-51 70-48 75-17 4 22-25 29-75 17ZM101 101c51 20 48 70 17 75-22 4-29-25-17-75ZM99 101c-20 51-70 48-75 17-4-22 25-29 75-17Z"/>
+            <circle cx="100" cy="100" r="9"/>
+          </svg>
+          <div class="art-caption">Fig. 01 — Growing in progress</div>
+        </div>
+        <span class="side-number">INDEPENDENTLY COLLECTED · 2026</span>
+      </div>
+    </section>
+
+    <section class="shell section" id="work">
+      <div class="section-head reveal"><div><div class="eyebrow">01 / Selected work</div><h2>Made along the way.</h2></div><p>A few things from the workbench ↗</p></div>
+      <div class="work-grid">
+        <a class="work-card feature reveal" href="https://dhisjwhd-svg.github.io/LUMIO-OS/" target="_blank" rel="noreferrer">
+          <span class="index">01 — Digital playground</span>
+          <div class="mini-visual" aria-hidden="true"><svg viewBox="0 0 220 160" fill="none"><rect x="24" y="20" width="166" height="112" rx="8" stroke="#24231f" stroke-width="1.4" transform="rotate(-7 24 20)"/><rect x="42" y="37" width="166" height="112" rx="8" fill="#b8c1b5" stroke="#24231f" stroke-width="1.4" transform="rotate(5 42 37)"/><circle cx="86" cy="82" r="20" fill="#a94f3c"/><rect x="117" y="69" width="53" height="5" rx="2.5" fill="#24231f"/><rect x="117" y="83" width="38" height="4" rx="2" fill="#77756e"/><rect x="117" y="95" width="46" height="4" rx="2" fill="#77756e"/></svg></div>
+          <div class="work-foot"><div><h3>Lumio OS</h3><p>A little desktop universe built for exploring, playing, and experimenting.</p></div><span class="round-arrow">↗</span></div>
+        </a>
+        <a class="work-card secondary reveal" href="#contact">
+          <span class="index">02 — Next in the making</span>
+          <div class="mini-visual" aria-hidden="true"><svg viewBox="0 0 180 150" fill="none"><path d="M20 118 83 19l77 99H20Z" stroke="#26251f" stroke-width="1.3"/><path d="m52 118 38-61 39 61" stroke="#a94f3c" stroke-width="2"/><circle cx="90" cy="75" r="9" fill="#c77a62"/><path d="M17 130h145" stroke="#26251f"/></svg></div>
+          <div class="work-foot"><div><h3>More soon.</h3><p>Experiments, ideas, and new things finding their shape.</p></div><span class="round-arrow">↗</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="shell section" id="interests">
+      <div class="section-head reveal"><div><div class="eyebrow">02 / The things I like</div><h2>Current curiosities.</h2></div><p>Little worlds worth getting lost in</p></div>
+      <div class="interests reveal">
+        <a class="interest" href="#contact"><span class="n">01</span><strong>Digital worlds</strong><small>Apps · Games · Web</small></a>
+        <a class="interest" href="#contact"><span class="n">02</span><strong>On the page</strong><small>Manga · Books · Art</small></a>
+        <a class="interest" href="#contact"><span class="n">03</span><strong>On repeat</strong><small>Music · Artists</small></a>
+        <a class="interest" href="#contact"><span class="n">04</span><strong>Making things</strong><small>Projects · Experiments</small></a>
+      </div>
+    </section>
+
+    <section class="closing" id="contact">
+      <div class="shell closing-inner">
+        <div><div class="eyebrow">03 / Stay a little</div><h2>The story is<br>still <em>unfolding.</em></h2></div>
+        <a class="social" href="https://www.tiktok.com/@moon.d.flower" target="_blank" rel="noreferrer">Find me elsewhere ↗</a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer-note"><span>© 2026 MOONFLOWER</span><span>MADE WITH CURIOSITY · UPDATED AS I GO</span><a href="#top">BACK TO TOP ↑</a></footer>
+
+  <script>
+    const items = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach((item) => observer.observe(item));
+    } else {
+      items.forEach((item) => item.classList.add('visible'));
+    }
+  </script>
 </body>
 </html>
