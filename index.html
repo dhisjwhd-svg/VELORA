@@ -987,8 +987,10 @@ body{overflow-x:clip}
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
-  function showComingSoon() {
-    window.history.pushState({ veloraScreen: "coming-soon" }, "", "#coming-soon");
+  function showComingSoon(updateUrl = true) {
+    if (updateUrl && window.location.hash !== "#coming-soon") {
+      window.history.pushState({ veloraScreen: "coming-soon" }, "", "#coming-soon");
+    }
     intro.style.display = "none";
     choicePage.classList.remove("visible");
     choicePage.setAttribute("aria-hidden", "true");
@@ -1040,9 +1042,16 @@ body{overflow-x:clip}
   choiceBack.addEventListener("click", showIntro);
   document.getElementById("crew-choice").addEventListener("click", showProfile);
   document.getElementById("soon-choice").addEventListener("click", showComingSoon);
-  window.addEventListener("popstate", () => {
-    if (comingSoon.classList.contains("visible")) showMenu();
-  });
+  function syncRouteFromUrl() {
+    if (window.location.hash === "#coming-soon") {
+      showComingSoon(false);
+    } else if (comingSoon.classList.contains("visible")) {
+      showMenu();
+    }
+  }
+  window.addEventListener("popstate", syncRouteFromUrl);
+  window.addEventListener("hashchange", syncRouteFromUrl);
+  if (window.location.hash === "#coming-soon") showComingSoon(false);
   document.getElementById("member-prev").addEventListener("click", () => updateMember(activeMember - 1));
   document.getElementById("member-next").addEventListener("click", () => updateMember(activeMember + 1));
 
