@@ -34,10 +34,8 @@ jobs:
           if (dvdRule < 0 || dvdRule > styleEnd) {
             throw new Error('DVD presentation CSS must be inside the document stylesheet.');
           }
-          if (!html.includes('THE PERSONAL INDEX / 001–005') ||
-              !html.includes('<strong>05</strong><span>COLLECTIONS</span>') ||
-              !html.includes('Five parts of my world')) {
-            throw new Error('Personal Archive count does not match its five visible cards.');
+          if (html.includes('id="member-archive"') || html.includes('Personal Archive') || html.includes('moon-archive-modal')) {
+            throw new Error('Personal Archive must be completely absent from VELORA.');
           }
 
           const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).join('\n');
@@ -50,8 +48,7 @@ jobs:
           }
 
           const required = [
-            'VELORA', 'WHO AM I', 'Personal Archive', 'Artist', 'Apps',
-            'Books &amp; Manga', 'Games', 'Instruments', 'KAIRO', 'SATOSHI WIZARD',
+            'VELORA', 'WHO AM I', 'KAIRO', 'SATOSHI WIZARD',
             'member-prev', 'member-next', 'member-who-dvd'
           ];
           for (const item of required) {
