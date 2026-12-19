@@ -220,7 +220,8 @@ async function loadBooks(query){
 }
 document.getElementById("manga-search").addEventListener("submit",event=>{event.preventDefault();loadManga(document.getElementById("manga-query").value.trim());});
 document.getElementById("book-search").addEventListener("submit",event=>{event.preventDefault();loadBooks(document.getElementById("book-query").value.trim());});
-\ndocument.getElementById("read-search").addEventListener("submit",event=>{
+
+document.getElementById("read-search").addEventListener("submit",event=>{
   event.preventDefault();
   const query=document.getElementById("read-query").value.trim();
   if(query)window.open("https://mangaplus.shueisha.co.jp/search?title="+encodeURIComponent(query),"_blank","noopener,noreferrer");
