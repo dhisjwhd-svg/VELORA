@@ -175,6 +175,76 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 }
 
 
+
+/* VELORA DVD media cell — a compact, hardware-inspired display bay. */
+#after-enter .member-who-dvd-frame{
+  isolation:isolate;
+  overflow:hidden;
+  border:1px solid #343631;
+  border-radius:5px;
+  padding:clamp(18px,3vw,30px);
+  background:
+    radial-gradient(ellipse at 50% 48%,#30332f 0%,#20221f 44%,#151714 100%);
+  box-shadow:inset 0 1px 0 #ffffff1a,inset 0 -18px 34px #0006,
+    0 0 0 5px #e7e4dc,0 0 0 6px #171714,
+    0 24px 58px #17171424;
+  transform:rotate(-.35deg);
+}
+#after-enter .member-who-dvd-frame::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:min(76%,310px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:
+    radial-gradient(circle,transparent 0 47%,#ffffff12 47.3% 47.8%,transparent 48.2% 53%,#ffffff13 53.3% 53.8%,transparent 54.2%),
+    radial-gradient(circle,#111410 0 62%,#343832 62.5% 63%,#0d0f0d 64% 100%);
+  border:1px solid #ffffff18;
+  box-shadow:0 0 0 9px #ffffff05,0 0 42px #0008;
+}
+#after-enter .member-who-dvd-frame::after{
+  content:"VELORA  /  PERSONAL MEDIA     •     DISC BAY 01";
+  position:absolute;
+  left:18px;right:18px;top:13px;
+  color:#d7d8cd99;
+  font:500 8px/1.2 'DM Mono',monospace;
+  letter-spacing:.18em;
+  text-align:left;
+  pointer-events:none;
+}
+#after-enter .member-who-dvd{
+  position:relative;
+  z-index:1;
+  height:min(100%,260px);
+  width:auto;
+  max-width: min(100%,260px);
+  aspect-ratio:1;
+  border:1px solid #ffffff9c;
+  outline:1px solid #090a08;
+  box-shadow:0 5px 22px #0009,0 0 0 5px #ffffff0b,0 0 0 6px #ffffff20;
+  transition:filter .35s ease,box-shadow .35s ease;
+}
+#after-enter .member-who-dvd-frame:hover{
+  transform:translateY(-3px) rotate(0deg);
+  box-shadow:inset 0 1px 0 #ffffff1a,inset 0 -18px 34px #0006,
+    0 0 0 5px #e7e4dc,0 0 0 6px #171714,
+    0 30px 68px #17171430;
+}
+#after-enter .member-who-dvd-frame:hover .member-who-dvd{
+  filter:brightness(1.08) saturate(1.08);
+  box-shadow:0 7px 28px #000b,0 0 0 5px #ffffff10,0 0 0 6px #ffffff38;
+}
+@media(max-width:760px){
+  #after-enter .member-who-dvd-frame{padding:26px 18px 18px;min-height:250px}
+  #after-enter .member-who-dvd{height:min(58vw,250px);max-width:min(58vw,250px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #after-enter .member-who-dvd-frame,
+  #after-enter .member-who-dvd-frame:hover,
+  #after-enter .member-who-dvd{transition:none!important}
+}
+
 /* VELORA archive card polish */
 /* Refined archive tiles: crisp borders, balanced spacing and tactile hover states. */
 #after-enter .member-archive-niche .corner-archive-grid{
