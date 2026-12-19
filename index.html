@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eeeae2">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Moonflower — a personal corner for projects, interests, and things worth keeping.">
   <title>moonflower — a little corner of the internet</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,11 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --paper: #eeeae2;
-      --ink: #26251f;
-      --muted: #77736a;
-      --line: rgba(49,45,37,.16);
-      --accent: #a65d4d;
+      --paper: #ffffff;
+      --ink: #171717;
+      --muted: #777777;
+      --line: rgba(0,0,0,.12);
+      --accent: #242424;
       --serif: "Playfair Display", Georgia, serif;
       --sans: "DM Sans", Arial, sans-serif;
       --mono: "DM Mono", monospace;
@@ -25,10 +25,7 @@
     body {
       margin: 0;
       color: var(--ink);
-      background:
-        radial-gradient(ellipse at 13% 5%, rgba(255,255,255,.78), transparent 34rem),
-        radial-gradient(ellipse at 90% 42%, rgba(211,197,176,.24), transparent 36rem),
-        var(--paper);
+      background: #ffffff;
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
@@ -43,7 +40,7 @@
       width: 31px; height: 31px; border: 1px solid var(--ink); border-radius: 50%;
       display: grid; place-items: center; font-family: var(--serif); font-style: italic; font-size: 20px;
     }
-    .nav { display: flex; align-items: center; gap: 34px; font-size: 12px; color: #615e56; }
+    .nav { display: flex; align-items: center; gap: 34px; font-size: 12px; color: #666666; }
     .nav a { transition: color .2s ease; }
     .nav a:hover { color: var(--accent); }
     .nav .contact { border: 1px solid var(--line); padding: 11px 17px; border-radius: 99px; color: var(--ink); }
@@ -65,7 +62,7 @@
     .hero-actions { display: flex; align-items: center; gap: 23px; margin-top: 35px; }
     .primary-link {
       display: inline-flex; align-items: center; gap: 22px; padding: 15px 19px;
-      color: #f9f6f0; background: var(--ink); border-radius: 3px; font-size: 12px;
+      color: var(--ink); background: #ffffff; border: 1px solid var(--line); border-radius: 3px; font-size: 12px;
       transition: transform .25s ease, background .25s ease;
     }
     .primary-link:hover { transform: translateY(-3px); background: var(--accent); }
@@ -74,8 +71,8 @@
     .hero-note:before { content: ""; width: 34px; height: 1px; background: #b9afa0; }
     .visual { position: relative; min-width: 0; }
     .visual-frame {
-      position: relative; padding: 18px; background: rgba(255,253,247,.62);
-      border: 1px solid rgba(255,255,255,.9); box-shadow: 0 30px 80px rgba(65,53,39,.12), 0 3px 12px rgba(65,53,39,.05);
+      position: relative; padding: 18px; background: #ffffff;
+      border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.045);
       transform: rotate(1.2deg); transition: transform .6s cubic-bezier(.2,.8,.2,1);
     }
     .visual-frame:hover { transform: rotate(0deg) translateY(-5px); }
@@ -83,7 +80,7 @@
     .stamp {
       position: absolute; right: -27px; bottom: 34px; width: 112px; height: 112px;
       display: grid; place-items: center; text-align: center; border: 1px solid #b9a995;
-      border-radius: 50%; color: #786c5c; background: rgba(238,234,226,.94);
+      border-radius: 50%; color: #555555; background: #ffffff;
       font: italic 15px/1.45 var(--serif); transform: rotate(10deg);
     }
     .side-caption {
@@ -97,21 +94,21 @@
     .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     .project {
       min-height: 220px; padding: 27px 29px; position: relative; overflow: hidden;
-      border: 1px solid var(--line); background: rgba(255,253,248,.38);
+      border: 1px solid var(--line); background: #ffffff;
       display: flex; flex-direction: column; justify-content: space-between;
       transition: background .25s ease, transform .25s ease, border-color .25s ease;
     }
-    .project:hover { background: rgba(255,253,248,.78); border-color: rgba(166,93,77,.4); transform: translateY(-4px); }
+    .project:hover { background: #ffffff; border-color: rgba(0,0,0,.28); transform: translateY(-4px); }
     .project-top { display: flex; justify-content: space-between; color: #8d867b; font: 10px var(--mono); letter-spacing: .12em; }
     .project h3 { margin: 25px 0 8px; font: 500 30px var(--serif); letter-spacing: -.04em; }
     .project p { margin: 0; max-width: 360px; color: var(--muted); font-size: 12px; line-height: 1.7; }
-    .project-arrow { position: absolute; right: 28px; bottom: 28px; font-size: 20px; color: var(--accent); transition: transform .2s; }
+    .project-arrow { position: absolute; right: 28px; bottom: 28px; font-size: 20px; color: #222222; transition: transform .2s; }
     .project:hover .project-arrow { transform: translate(4px,-4px); }
     footer {
       min-height: 90px; display: flex; align-items: center; justify-content: space-between;
       border-top: 1px solid var(--line); color: #888276; font: 10px var(--mono); letter-spacing: .08em;
     }
-    .footer-mark { color: var(--accent); font: italic 17px var(--serif); }
+    .footer-mark { color: #333333; font: italic 17px var(--serif); }
     .reveal { opacity: 0; transform: translateY(18px); animation: rise .8s cubic-bezier(.2,.7,.2,1) forwards; }
     .reveal.delay { animation-delay: .14s; }
     .reveal.later { animation-delay: .28s; }
