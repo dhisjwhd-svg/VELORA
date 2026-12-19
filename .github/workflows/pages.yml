@@ -25,6 +25,21 @@ jobs:
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
 
+          const htmlEnd = html.toLowerCase().lastIndexOf('</html>');
+          if (htmlEnd < 0 || html.slice(htmlEnd + 7).trim()) {
+            throw new Error('Unexpected visible content exists after the closing HTML tag.');
+          }
+          const styleEnd = html.toLowerCase().lastIndexOf('</style>');
+          const dvdRule = html.indexOf('DVD presentation:');
+          if (dvdRule < 0 || dvdRule > styleEnd) {
+            throw new Error('DVD presentation CSS must be inside the document stylesheet.');
+          }
+          if (!html.includes('THE PERSONAL INDEX / 001–005') ||
+              !html.includes('<strong>05</strong><span>COLLECTIONS</span>') ||
+              !html.includes('Five parts of my world')) {
+            throw new Error('Personal Archive count does not match its five visible cards.');
+          }
+
           const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).join('\n');
           if (!script.trim()) throw new Error('No application JavaScript found.');
           new Function(script);
