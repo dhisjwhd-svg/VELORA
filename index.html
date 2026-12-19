@@ -1014,6 +1014,10 @@ body{overflow-x:clip}
     if (event.origin !== window.location.origin || !event.data) return;
     if (event.data.type === "velora-moon-next") updateMember(activeMember + 1);
     if (event.data.type === "velora-moon-back") showMenu();
+    if (event.data.type === "velora-moon-height" && Number.isFinite(event.data.height)) {
+      const frame = moonShell.querySelector("iframe");
+      if (frame) frame.style.height = Math.max(900, Math.min(event.data.height, 12000)) + "px";
+    }
   });
   window.addEventListener("popstate", () => {
     if (comingSoon.classList.contains("visible")) showMenu();
