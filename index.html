@@ -138,6 +138,17 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 @media(max-width:700px){.member-who-niche{grid-template-columns:1fr;gap:22px;padding:48px 0}.member-who-heading h2{font-size:clamp(56px,14vw,84px)}.member-who-niche .corner-who-copy{padding-top:0}.member-archive-niche .corner-archive-heading{align-items:flex-start}.member-archive-niche .corner-archive-heading h2{font-size:clamp(40px,10vw,62px)}.member-archive-niche .corner-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.member-archive-niche .corner-archive-card{min-height:168px;padding:14px}}
 @media(max-width:420px){.member-archive-niche .corner-archive-grid{grid-template-columns:1fr}.member-archive-niche .corner-archive-card{min-height:145px}}
 @media(prefers-reduced-motion:reduce){.member-archive-niche .corner-archive-card{transition:none}}
+
+/* DVD artwork replaces the duplicate name and bio beside WHO AM I. */
+.member-who-niche{grid-template-columns:minmax(0,.8fr) minmax(280px,1.2fr)}
+.member-who-dvd-frame{position:relative;width:100%;height:clamp(210px,27vw,340px);padding:10px;background:#e6e2d8;box-shadow:10px 10px 0 #e7e4dc,11px 11px 0 #171714,0 24px 58px #29271f16;overflow:hidden;transform:rotate(-.65deg);animation:memberDvdFrameIn 1.05s cubic-bezier(.16,1,.3,1) .08s both;transition:transform .65s cubic-bezier(.16,1,.3,1),box-shadow .65s}
+.member-who-dvd-frame:hover{transform:translateY(-4px) rotate(0deg);box-shadow:14px 14px 0 #e7e4dc,15px 15px 0 #171714,0 32px 70px #29271f1c}
+.member-who-dvd{display:block;width:100%;height:100%;object-fit:cover;object-position:center;animation:memberDvdReveal 1.25s cubic-bezier(.16,1,.3,1) .12s both}
+@keyframes memberDvdFrameIn{from{opacity:0;transform:translateY(24px) rotate(-2deg) scale(.975);filter:blur(6px)}to{opacity:1;transform:translateY(0) rotate(-.65deg) scale(1);filter:blur(0)}}
+@keyframes memberDvdReveal{from{transform:scale(1.055);filter:brightness(.82) saturate(.75)}to{transform:scale(1);filter:brightness(1) saturate(1)}}
+@media(max-width:700px){.member-who-niche{grid-template-columns:1fr}.member-who-dvd-frame{height:clamp(210px,62vw,320px);width:100%;max-width:520px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.member-who-dvd-frame,.member-who-dvd{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -174,7 +185,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   </div>
   <section class="corner-section member-who-niche" id="member-who">
    <div class="member-who-heading"><span class="corner-kicker">A LITTLE INTRODUCTION</span><h2>WHO AM I</h2></div>
-   <div class="corner-who-copy"><h3 id="member-who-name">KAIRO</h3><p id="member-who-bio">somewhere between figuring it out and making it happen.</p></div>
+   <div class="member-who-dvd-frame"><img class="member-who-dvd" src="Assets/0060ae3d71cff7ce5ba27cb4447acabf.jpg" alt="DVD artwork"></div>
   </section>
   <section class="corner-archive member-archive-niche" id="member-archive">
    <div class="member-archive-topline"><span class="corner-kicker">THE PERSONAL INDEX / 001–006</span></div>
