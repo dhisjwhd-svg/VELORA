@@ -29,7 +29,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
 #after-enter{display:none;min-height:100vh;width:min(1440px,100%);margin:auto;padding:clamp(28px,6vw,88px);align-items:center;justify-content:flex-start;gap:clamp(48px,9vw,132px);position:relative}
 #after-enter.visible{display:flex;flex-wrap:wrap;align-items:center;animation:afterReveal .75s var(--ease) both}
-#after-enter.moon-mode{display:block;box-sizing:border-box;width:min(1440px,100%);max-width:1440px;min-height:100vh;margin:0 auto;padding:clamp(24px,4.5vw,64px) clamp(18px,4vw,56px)}#after-enter.moon-mode>.back-button,#after-enter.moon-mode>.after-art,#after-enter.moon-mode>.after-copy,#after-enter.moon-mode>#member-who,#after-enter.moon-mode>#member-archive{display:none!important}#moon-member-shell{display:none;width:100%;min-height:0;height:auto;overflow:visible}#moon-member-shell iframe{display:block;width:100%;height:1200px;min-height:0;border:0;background:#fff;overflow:hidden}#after-enter.moon-mode #moon-member-shell{display:block}#member-who,#member-archive{flex:1 1 100%;width:100%}
+#member-who,#member-archive{flex:1 1 100%;width:100%}
 .back-button{position:absolute;top:clamp(22px,4vw,48px);right:clamp(24px,6vw,88px);display:inline-flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #222;background:#fff;color:var(--ink);font:600 10px/1 Manrope,Arial,sans-serif;letter-spacing:.18em;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
 .back-button svg{width:16px;height:16px;transition:transform .2s ease}
 .back-button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
@@ -754,11 +754,6 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.choice-card{transition:none}.choice-page.visible{animation:none}}
 
 
-/* Keep Moon's original page framed as teammate content, not a separate full-screen app. */
-#after-enter.moon-mode{overflow:visible;}
-#after-enter.moon-mode #moon-member-shell{position:relative;max-width:100%;}
-#after-enter.moon-mode #moon-member-shell iframe{max-width:100%;}
-@media(max-width:700px){#after-enter.moon-mode{padding:18px 10px}#after-enter.moon-mode #moon-member-shell iframe{height:1400px}}
 </style>
 </head>
 <body>
@@ -811,7 +806,6 @@ body{overflow-x:clip}
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     BACK
   </button>
-  <section id="moon-member-shell" aria-label="Moon D. Flower My Corner"><iframe src="moon-corner.html" title="Moon D. Flower — My Corner" loading="eager"></iframe></section>
   <div class="after-art"><img id="member-image" src="Assets/persona3.jpg" alt="Kairo profile artwork" decoding="async"></div>
   <div class="after-copy" id="member-copy">
     <h2 class="after-name" id="member-name">KAIRO</h2>
@@ -868,9 +862,8 @@ body{overflow-x:clip}
   const dvdImage = document.querySelector(".member-who-dvd");
   const whoDescription = document.getElementById("member-who-description");
   const memberSocials = document.getElementById("member-socials");
-  const moonShell = document.getElementById("moon-member-shell");
   const required = [intro, profile, choicePage, comingSoon, choiceBack, enterButton, backButton, profileImage, profileCopy,
-    profileName, profileBio, memberCount, dvdImage, moonShell,
+    profileName, profileBio, memberCount, dvdImage,
     document.getElementById("member-prev"), document.getElementById("member-next")];
 
   if (required.some((element) => !element)) {
@@ -883,8 +876,8 @@ body{overflow-x:clip}
       name: "MOON D. FLOWER",
       image: "https://raw.githubusercontent.com/dhisjwhd-svg/Niche/main/assets/anime-girl-winking-portrait.jpg",
       alt: "Moon D. Flower Niche profile artwork",
-      bio: "My Corner — a personal collection of stories, interests, music, art, and things worth keeping.",
-      moon: true
+      bio: "Creator of game sites, little corners of the internet, and things worth keeping.",
+      whoBio: "I’m Moon — also known as Moon D. Flower. I create game websites and collect things I enjoy, from games and music to movies, books, and manga."
     },
     {
       name: "KAIRO",
@@ -926,7 +919,6 @@ body{overflow-x:clip}
       void profileCopy.offsetWidth;
     }
 
-    profile.classList.toggle("moon-mode", Boolean(member.moon));
     profileImage.src = member.image;
     profileImage.alt = member.alt;
     profileName.textContent = member.name;
@@ -1016,16 +1008,6 @@ body{overflow-x:clip}
   choiceBack.addEventListener("click", showIntro);
   document.getElementById("crew-choice").addEventListener("click", showProfile);
   document.getElementById("soon-choice").addEventListener("click", showComingSoon);
-  window.addEventListener("message", (event) => {
-    if (event.origin !== window.location.origin || !event.data) return;
-    if (event.data.type === "velora-moon-prev") updateMember(activeMember - 1);
-    if (event.data.type === "velora-moon-next") updateMember(activeMember + 1);
-    if (event.data.type === "velora-moon-back") showMenu();
-    if (event.data.type === "velora-moon-height" && Number.isFinite(event.data.height)) {
-      const frame = moonShell.querySelector("iframe");
-      if (frame) frame.style.height = Math.max(900, Math.min(event.data.height, 12000)) + "px";
-    }
-  });
   window.addEventListener("popstate", () => {
     if (comingSoon.classList.contains("visible")) showMenu();
   });
