@@ -24,26 +24,19 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .art{width:100%;max-width:540px;justify-self:start;padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink),18px 18px 0 rgba(23,23,23,.12);transform-origin:center;position:relative;overflow:hidden;opacity:0;animation:appear 1.2s .15s var(--ease) both}
 .art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
-#after-enter{display:none;min-height:100vh;width:min(1440px,100%);margin:auto;padding:clamp(28px,6vw,88px);align-items:flex-start;justify-content:center;position:relative;flex-direction:column;gap:36px}
+#after-enter{display:none;min-height:100vh;width:min(1440px,100%);margin:auto;padding:clamp(28px,6vw,88px);align-items:center;justify-content:flex-start;position:relative}
+#after-enter.visible{display:flex;animation:afterReveal .75s var(--ease) both}
 .back-button{position:absolute;top:clamp(22px,4vw,48px);right:clamp(24px,6vw,88px);display:inline-flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #222;background:#fff;color:var(--ink);font:600 10px/1 Manrope,Arial,sans-serif;letter-spacing:.18em;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
 .back-button svg{width:16px;height:16px;transition:transform .2s ease}
 .back-button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 .back-button:hover svg{transform:translateX(-3px)}
 .back-button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
-#after-enter.visible{display:flex;animation:afterReveal .75s var(--ease) both}
-.team-hero{width:100%;height:clamp(230px,37vw,470px);position:relative;overflow:hidden;background:#171717;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink);opacity:0;animation:afterArtIn .85s .12s var(--ease) both}
-.team-hero img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 44%;filter:grayscale(100%)}
-.team-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68),rgba(0,0,0,.04) 78%);pointer-events:none}
-.team-hero-copy{position:absolute;z-index:1;left:clamp(22px,5vw,64px);bottom:clamp(24px,5vw,58px);color:#fff}
-.team-kicker{font-size:10px;letter-spacing:.32em;font-weight:700;margin:0 0 16px}
-.team-title{font-size:clamp(48px,9vw,112px);line-height:.86;letter-spacing:-.09em;font-weight:600;margin:0}
-.team-intro{max-width:650px;margin:0;font-size:clamp(14px,1.5vw,17px);line-height:1.8;color:#555}
-.team-rule{width:100%;height:1px;background:#ddd}
+.after-art{width:min(43vw,540px);padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink),18px 18px 0 rgba(23,23,23,.12);transform:rotate(-3.2deg);position:relative;overflow:hidden;opacity:0;animation:afterArtIn .85s .12s var(--ease) both}
 .after-art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .after-art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
 @keyframes afterReveal{from{opacity:0}to{opacity:1}}
 @keyframes afterArtIn{from{opacity:0;transform:translateY(22px) rotate(-8deg) scale(.94)}to{opacity:1;transform:translateY(0) rotate(-3.2deg) scale(1)}}
-@media(max-width:760px){#after-enter{padding:82px 26px 42px;gap:28px}.back-button{top:22px;right:26px}.team-hero{height:340px}.team-hero img{object-position:center}.team-intro{font-size:14px}}
+@media(max-width:760px){#after-enter{padding:82px 26px 34px;justify-content:center}.back-button{top:22px;right:26px}.after-art{width:min(100%,430px)}.after-art img{max-height:72vh}}
 @media(prefers-reduced-motion:reduce){.after-art,#after-enter.visible{animation:none;opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes appear{from{opacity:0;transform:scale(.92) rotate(-7deg) translateY(16px)}to{opacity:1;transform:scale(1) rotate(-3.2deg)}}
@@ -61,20 +54,8 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   </div>
   <div class="art"><img src="Assets/waguri.jpg" alt=""></div>
 </main>
-<section id="after-enter" aria-label="VELORA team">
-  <button class="back-button" id="back" type="button">
-    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    BACK
-  </button>
-  <div class="team-hero">
-    <img src="Assets/55122bcd3f3b49d95d7739373bbc23af.jpg" alt="VELORA team banner">
-    <div class="team-hero-copy">
-      <p class="team-kicker">THE PEOPLE BEHIND THE WORK</p>
-      <h2 class="team-title">THE TEAM.</h2>
-    </div>
-  </div>
-  <p class="team-intro">A closer look at the people behind VELORA — who we are, what we create, and where to find us.</p>
-  <div class="team-rule" aria-hidden="true"></div>
+<section id="after-enter" aria-label="VELORA">
+  <div class="after-art"><img src="Assets/persona3.jpg" alt="Persona 3 artwork"></div>
 </section>
 <script>
 const intro=document.getElementById("intro");
@@ -88,19 +69,6 @@ document.getElementById("enter").addEventListener("click",()=>{
     document.documentElement.style.background="#fff";
     document.getElementById("after-enter").classList.add("visible");
   },550);
-});
-document.getElementById("back").addEventListener("click",()=>{
-  const after=document.getElementById("after-enter");
-  after.classList.remove("visible");
-  after.style.display="none";
-  intro.style.display="grid";
-  intro.style.opacity="0";
-  intro.style.transform="translateY(10px) scale(.99)";
-  intro.style.pointerEvents="auto";
-  requestAnimationFrame(()=>{
-    intro.style.opacity="1";
-    intro.style.transform="none";
-  });
 });
 </script>
 </body>
