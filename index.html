@@ -26,13 +26,13 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
 #after-enter{display:none;min-height:100vh;width:min(1440px,100%);margin:auto;padding:clamp(28px,6vw,88px);align-items:center;justify-content:flex-start;gap:clamp(48px,9vw,132px);position:relative}
-#after-enter.visible{display:flex;animation:afterReveal .75s var(--ease) both}
+#after-enter.visible{display:flex;flex-wrap:wrap;align-items:center;animation:afterReveal .75s var(--ease) both}
 .back-button{position:absolute;top:clamp(22px,4vw,48px);right:clamp(24px,6vw,88px);display:inline-flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #222;background:#fff;color:var(--ink);font:600 10px/1 Manrope,Arial,sans-serif;letter-spacing:.18em;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
 .back-button svg{width:16px;height:16px;transition:transform .2s ease}
 .back-button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 .back-button:hover svg{transform:translateX(-3px)}
 .back-button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
-.after-copy{display:flex;flex-direction:column;align-items:flex-start;gap:13px;max-width:430px;opacity:1;animation:afterCopyIn .8s .22s var(--ease) both}.after-name{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(76px,11vw,150px);font-weight:400;line-height:.88;letter-spacing:.015em;color:#171717}.after-bio{margin:0;font:400 13px/1.7 Manrope,Arial,sans-serif;letter-spacing:.015em;color:#777;max-width:290px}.after-art{width:min(43vw,540px);padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink),18px 18px 0 rgba(23,23,23,.12);transform:rotate(-3.2deg);position:relative;overflow:hidden;opacity:0;animation:afterArtIn .85s .12s var(--ease) both}
+.after-copy{display:flex;flex-direction:column;align-items:flex-start;gap:13px;max-width:430px;flex:1 1 300px;opacity:1;animation:afterCopyIn .8s .22s var(--ease) both}.after-name{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(76px,11vw,150px);font-weight:400;line-height:.88;letter-spacing:.015em;color:#171717}.after-bio{margin:0;font:400 13px/1.7 Manrope,Arial,sans-serif;letter-spacing:.015em;color:#777;max-width:290px}.after-art{width:min(43vw,540px);flex:0 1 min(43vw,540px);padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink),18px 18px 0 rgba(23,23,23,.12);transform:rotate(-3.2deg);position:relative;overflow:hidden;opacity:0;animation:afterArtIn .85s .12s var(--ease) both}
 .after-art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .after-art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
 .member-nav{display:flex;align-items:center;gap:17px;margin-top:26px}
@@ -49,7 +49,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 @keyframes afterReveal{from{opacity:0}to{opacity:1}}
 @keyframes afterCopyIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes afterArtIn{from{opacity:0;transform:translateY(22px) rotate(-8deg) scale(.94)}to{opacity:1;transform:translateY(0) rotate(-3.2deg) scale(1)}}
-@media(max-width:760px){#after-enter{padding:82px 26px 48px;justify-content:center;flex-direction:column;gap:34px}.back-button{top:22px;right:26px}.after-art{width:min(100%,430px)}.after-art img{max-height:56vh}.after-copy{align-items:center;text-align:center;order:2}.after-name{font-size:clamp(66px,17vw,104px)}.after-bio{font-size:12px}}
+@media(max-width:760px){#after-enter{padding:82px 26px 48px;justify-content:center;flex-direction:row;gap:34px}.after-art{width:min(100%,430px);flex:1 1 100%;}.after-copy{flex:1 1 100%;}.back-button{top:22px;right:26px}.after-art{width:min(100%,430px)}.after-art img{max-height:56vh}.after-copy{align-items:center;text-align:center;order:2}.after-name{font-size:clamp(66px,17vw,104px)}.after-bio{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.after-art,.after-copy,#after-enter.visible{animation:none;opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes appear{from{opacity:0;transform:scale(.92) rotate(-7deg) translateY(16px)}to{opacity:1;transform:scale(1) rotate(-3.2deg)}}
@@ -122,7 +122,6 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   <div class="after-copy" id="member-copy">
     <h2 class="after-name" id="member-name">KAIRO</h2>
     <p class="after-bio" id="member-bio">somewhere between figuring it out and making it happen.</p>
-    <button class="enter corner-open" id="open-corner" type="button" style="margin-top:24px;opacity:1;animation:none">OPEN CORNER <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     <div class="member-nav" aria-label="Browse team members">
       <button class="member-arrow" id="member-prev" type="button" aria-label="Previous teammate">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -133,6 +132,21 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
       </button>
     </div>
   </div>
+  <section class="corner-section" id="member-who">
+   <div><span class="corner-kicker">A LITTLE INTRODUCTION</span><h2>WHO AM I</h2></div>
+   <div class="corner-who-copy"><h3 id="member-who-name">KAIRO</h3><p id="member-who-bio">somewhere between figuring it out and making it happen.</p></div>
+  </section>
+  <section class="corner-archive" id="member-archive" style="width:100%">
+   <div class="corner-archive-heading"><div><span class="corner-kicker">EXPLORE MY FAVORITES</span><h2>Personal Archive</h2></div><p>A collection of interests, projects, favorites, and little things worth keeping.</p></div>
+   <div class="corner-archive-grid">
+    <article class="corner-archive-card"><span class="tile-index">01</span><strong>Artist</strong><small>People &amp; creative voices</small><span class="tile-open">COLLECTION / 01</span></article>
+    <article class="corner-archive-card"><span class="tile-index">02</span><strong>Apps</strong><small>Tools worth keeping around</small><span class="tile-open">COLLECTION / 02</span></article>
+    <article class="corner-archive-card"><span class="tile-index">03</span><strong>Projects</strong><small>Things I've made</small><span class="tile-open">COLLECTION / 03</span></article>
+    <article class="corner-archive-card"><span class="tile-index">04</span><strong>Books &amp; Manga</strong><small>Stories worth staying in</small><span class="tile-open">COLLECTION / 04</span></article>
+    <article class="corner-archive-card"><span class="tile-index">05</span><strong>Games</strong><small>Worlds I love to explore</small><span class="tile-open">COLLECTION / 05</span></article>
+    <article class="corner-archive-card"><span class="tile-index">06</span><strong>Instruments</strong><small>What I like to play</small><span class="tile-open">COLLECTION / 06</span></article>
+   </div>
+  </section>
 </section>
 
 <section id="corner-view" aria-label="Teammate corner">
@@ -188,7 +202,7 @@ function openCorner(){
  cornerView.classList.add("visible");
  window.scrollTo({top:0,behavior:"instant"});
 }
-document.getElementById("open-corner").addEventListener("click",openCorner);
+
 document.getElementById("corner-back").addEventListener("click",()=>{
  cornerView.classList.remove("visible");
  document.getElementById("after-enter").classList.add("visible");
