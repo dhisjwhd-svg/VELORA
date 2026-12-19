@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Meet the people, personalities, and personal archives behind VELORA.">
+<meta name="description" content="Meet the people and personalities behind VELORA.">
 <meta name="color-scheme" content="light">
 <title>VELORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -135,7 +135,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 #after-enter .after-name{font-size:clamp(68px,8.4vw,118px);line-height:.9;overflow-wrap:anywhere}
 #after-enter .after-bio{max-width:360px}
 #after-enter .member-nav{margin-top:12px}
-#after-enter>#member-who,#after-enter>#member-archive{flex:0 0 100%;width:100%;min-width:0}
+#after-enter>#member-who{flex:0 0 100%;width:100%;min-width:0}
 #after-enter .member-who-niche{
   grid-template-columns:minmax(220px,.78fr) minmax(280px,1.22fr);
   gap:clamp(24px,4vw,56px);
@@ -841,25 +841,8 @@ body{overflow-x:clip}
    <div class="member-who-heading"><span class="corner-kicker">A LITTLE INTRODUCTION</span><h2>WHO AM I</h2><p class="member-who-description" id="member-who-description" hidden></p></div>
    <div class="member-who-dvd-frame"><img class="member-who-dvd" src="Assets/0060ae3d71cff7ce5ba27cb4447acabf.jpg" alt="DVD artwork" loading="lazy" decoding="async"></div>
   </section>
-  <section class="corner-archive member-archive-niche" id="member-archive">
-   <div class="member-archive-topline"><span class="corner-kicker">THE PERSONAL INDEX / 001–005</span></div>
-   <div class="corner-archive-heading"><div><h2>Personal Archive</h2><p>Five parts of my world, collected in one place.</p></div><div class="member-archive-count"><strong>05</strong><span>COLLECTIONS</span></div></div>
-   <div class="corner-archive-grid">
-    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 10.8-10.8a2 2 0 0 1 2.8 2.8L6.8 20.6 3 21l.4-3.8ZM13.5 7.5l3 3M3 21h18" /></svg></span><span class="tile-index">01</span><strong>Artist</strong><small>People &amp; creative voices</small></article>
-    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span><span class="tile-index">02</span><strong>Apps</strong><small>Tools I keep coming back to</small></article>
-    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="tile-index">03</span><strong>Books &amp; Manga</strong><small>Stories worth staying in</small></article>
-    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v9H4zM8 12h.01M12 12h.01M16 12h.01M7 17v2m10-2v2"/></svg></span><span class="tile-index">04</span><strong>Games</strong><small>Worlds I love to explore</small></article>
-    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg></span><span class="tile-index">05</span><strong>Instruments</strong><small>What I like to play</small></article>
-   </div>
   </section>
 </section>
-
-<div id="moon-archive-modal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Moon D. Flower Personal Archive">
-  <div class="moon-archive-window">
-    <div class="moon-archive-toolbar"><span>MOON D. FLOWER / PERSONAL ARCHIVE</span><button class="moon-archive-close" id="moon-archive-close" type="button">CLOSE ×</button></div>
-    <iframe id="moon-archive-frame" title="Moon D. Flower archive page" src="about:blank"></iframe>
-  </div>
-</div>
 
 <script>
 (() => {
@@ -880,15 +863,9 @@ body{overflow-x:clip}
   const dvdImage = document.querySelector(".member-who-dvd");
   const whoDescription = document.getElementById("member-who-description");
   const memberSocials = document.getElementById("member-socials");
-  const archiveGrid = document.querySelector(".member-archive-niche .corner-archive-grid");
-  const archiveCount = document.querySelector(".member-archive-count strong");
-  const archiveSubtitle = document.querySelector(".corner-archive-heading p");
-  const archiveModal = document.getElementById("moon-archive-modal");
-  const archiveFrame = document.getElementById("moon-archive-frame");
-  const archiveClose = document.getElementById("moon-archive-close");
   const required = [intro, profile, choicePage, comingSoon, choiceBack, enterButton, backButton, profileImage, profileCopy,
     profileName, profileBio, memberCount, dvdImage,
-    document.getElementById("member-prev"), document.getElementById("member-next"), archiveGrid, archiveCount, archiveSubtitle, archiveModal, archiveFrame, archiveClose];
+    document.getElementById("member-prev"), document.getElementById("member-next")];
 
   if (required.some((element) => !element)) {
     console.error("VELORA could not start: a required page element is missing.");
@@ -903,8 +880,7 @@ body{overflow-x:clip}
       bio: "Creator of game sites, little corners of the internet, and things worth keeping.",
       whoBio: "I’m Moon — also known as Moon D. Flower. I create game websites and collect things I enjoy, from games and music to movies, books, and manga.",
       dvd: "https://raw.githubusercontent.com/dhisjwhd-svg/Niche/main/assets/kirby-air-ride-gamecube-disc.jpg",
-      socials: "moon",
-      archive: true
+      socials: "moon"
     },
     {
       name: "KAIRO",
@@ -963,7 +939,6 @@ body{overflow-x:clip}
     }
     dvdImage.src = member.dvd || "Assets/0060ae3d71cff7ce5ba27cb4447acabf.jpg";
     dvdImage.alt = member.name + " spinning DVD artwork";
-    setArchiveMode(member);
     memberCount.textContent = String(activeMember + 1).padStart(2, "0") +
       " / " + String(members.length).padStart(2, "0");
 
@@ -972,62 +947,6 @@ body{overflow-x:clip}
       profileCopy.classList.add("switching");
     }
   }
-
-  function setArchiveMode(member) {
-    const isMoon = Boolean(member.archive);
-    archiveCount.textContent = "05";
-    archiveSubtitle.textContent = "Five parts of my world, collected in one place.";
-    const archiveTopline = document.querySelector(".member-archive-topline .corner-kicker");
-    if (archiveTopline) archiveTopline.textContent = "THE PERSONAL INDEX / 001–005";
-    const categories = {"Artist":"Artist","Apps":"Apps","Books & Manga":"Books & Manga","Games":"Games","Instruments":"Instruments"};
-    archiveGrid.querySelectorAll(".corner-archive-card").forEach((card) => {
-      const label = card.querySelector("strong")?.textContent?.trim();
-      const category = categories[label];
-      if (isMoon && category) {
-        card.dataset.category = category;
-        card.setAttribute("role", "button");
-        card.tabIndex = 0;
-        card.setAttribute("aria-label", "Open Moon’s " + category + " archive page");
-      } else {
-        delete card.dataset.category;
-        card.removeAttribute("role");
-        card.removeAttribute("tabindex");
-        card.removeAttribute("aria-label");
-      }
-    });
-  }
-
-  function openMoonArchive(category) {
-    const allowed = ["Artist","Apps","Books & Manga","Games","Instruments"];
-    if (!allowed.includes(category)) return;
-    archiveFrame.src = "https://dhisjwhd-svg.github.io/Niche/Welcome/?category=" + encodeURIComponent(category);
-    archiveModal.hidden = false;
-    archiveModal.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
-    archiveClose.focus({ preventScroll: true });
-  }
-
-  function closeMoonArchive() {
-    archiveModal.hidden = true;
-    archiveModal.setAttribute("aria-hidden", "true");
-    archiveFrame.src = "about:blank";
-    document.body.style.overflow = "";
-  }
-
-  archiveGrid.addEventListener("click", (event) => {
-    const card = event.target.closest(".corner-archive-card[data-category]");
-    if (card) openMoonArchive(card.dataset.category);
-  });
-  archiveGrid.addEventListener("keydown", (event) => {
-    if ((event.key === "Enter" || event.key === " ") && event.target.matches(".corner-archive-card[data-category]")) {
-      event.preventDefault();
-      openMoonArchive(event.target.dataset.category);
-    }
-  });
-  archiveClose.addEventListener("click", closeMoonArchive);
-  archiveModal.addEventListener("click", (event) => {
-    if (event.target === archiveModal) closeMoonArchive();
-  });
 
   function showMenu() {
     window.clearTimeout(transitionTimer);
@@ -1101,7 +1020,6 @@ body{overflow-x:clip}
   document.getElementById("member-next").addEventListener("click", () => updateMember(activeMember + 1));
 
   document.addEventListener("keydown", (event) => {
-    if (!archiveModal.hidden && event.key === "Escape") { closeMoonArchive(); return; }
     if (comingSoon.classList.contains("visible")) return;
     if (choicePage.classList.contains("visible")) {
       if (event.key === "Escape") showIntro();
