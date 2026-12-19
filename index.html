@@ -753,6 +753,12 @@ body{overflow-x:clip}
 @media(max-width:640px){#choice-page{padding:76px 20px 26px}.choice-title{font-size:clamp(3.2rem,14vw,5.5rem)}.choice-grid{grid-template-columns:1fr}.choice-card{min-height:250px}.choice-emblem{width:62px;height:62px;margin:17px 0}.choice-footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.choice-card{transition:none}.choice-page.visible{animation:none}}
 
+
+/* Keep Moon's original page framed as teammate content, not a separate full-screen app. */
+#after-enter.moon-mode{overflow:visible;}
+#after-enter.moon-mode #moon-member-shell{position:relative;max-width:100%;}
+#after-enter.moon-mode #moon-member-shell iframe{max-width:100%;}
+@media(max-width:700px){#after-enter.moon-mode{padding:18px 10px}#after-enter.moon-mode #moon-member-shell iframe{height:1400px}}
 </style>
 </head>
 <body>
