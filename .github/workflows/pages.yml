@@ -42,7 +42,7 @@ jobs:
           for (const item of required) {
             if (!html.includes(item)) throw new Error('Required site content missing: ' + item);
           }
-          if (/<strong>\\s*Projects\\s*<\\/strong>/i.test(html)) {
+          if (/<strong>\s*Projects\s*<\/strong>/i.test(html)) {
             throw new Error('Projects archive card should remain removed.');
           }
           if (html.includes('corner-view') || html.includes('member-who-name')) {
