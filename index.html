@@ -97,11 +97,11 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 
 /* DVD artwork replaces the duplicate name and bio beside WHO AM I. */
 .member-who-niche{grid-template-columns:minmax(0,.8fr) minmax(280px,1.2fr)}
-.member-who-dvd-frame{position:relative;width:100%;height:clamp(210px,27vw,340px);padding:10px;background:#e6e2d8;box-shadow:10px 10px 0 #e7e4dc,11px 11px 0 #171714,0 24px 58px #29271f16;overflow:hidden;transform:rotate(-.65deg);animation:memberDvdFrameIn 1.05s cubic-bezier(.16,1,.3,1) .08s both;transition:transform .65s cubic-bezier(.16,1,.3,1),box-shadow .65s}
+.member-who-dvd-frame{position:relative;width:100%;height:clamp(210px,27vw,340px);padding:10px;background:#e6e2d8;box-shadow:10px 10px 0 #e7e4dc,11px 11px 0 #171714,0 24px 58px #29271f16;overflow:hidden;display:flex;align-items:center;justify-content:center;transform:rotate(-.65deg);animation:memberDvdFrameIn 1.05s cubic-bezier(.16,1,.3,1) .08s both;transition:transform .65s cubic-bezier(.16,1,.3,1),box-shadow .65s}
 .member-who-dvd-frame:hover{transform:translateY(-4px) rotate(0deg);box-shadow:14px 14px 0 #e7e4dc,15px 15px 0 #171714,0 32px 70px #29271f1c}
-.member-who-dvd{display:block;width:100%;height:100%;object-fit:cover;object-position:center;animation:memberDvdReveal 1.25s cubic-bezier(.16,1,.3,1) .12s both}
+.member-who-dvd{display:block;flex:0 0 auto;width:auto;height:100%;max-width:100%;aspect-ratio:1/1;object-fit:cover;object-position:center;border-radius:50%;box-shadow:0 8px 22px #17171425;animation:memberDvdSpin 14s linear infinite;transform-origin:center}
 @keyframes memberDvdFrameIn{from{opacity:0;transform:translateY(24px) rotate(-2deg) scale(.975);filter:blur(6px)}to{opacity:1;transform:translateY(0) rotate(-.65deg) scale(1);filter:blur(0)}}
-@keyframes memberDvdReveal{from{transform:scale(1.055);filter:brightness(.82) saturate(.75)}to{transform:scale(1);filter:brightness(1) saturate(1)}}
+@keyframes memberDvdSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @media(max-width:700px){.member-who-niche{grid-template-columns:1fr}.member-who-dvd-frame{height:clamp(210px,62vw,320px);width:100%;max-width:520px;margin:0 auto}}
 @media(prefers-reduced-motion:reduce){.member-who-dvd-frame,.member-who-dvd{animation:none!important;filter:none!important;opacity:1!important;transform:none!important}}
 
