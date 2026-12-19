@@ -582,3 +582,31 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 </script>
 </body>
 </html>
+
+/* Clean DVD presentation: remove the dark rectangular media bay for every member. */
+#after-enter .member-who-dvd-frame,
+#after-enter .member-who-dvd-frame:hover{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  overflow:visible;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  transform:none;
+}
+#after-enter .member-who-dvd-frame::before,
+#after-enter .member-who-dvd-frame::after{
+  content:none;
+  display:none;
+}
+#after-enter .member-who-dvd{
+  border:0;
+  outline:0;
+  box-shadow:0 8px 22px #17171420;
+}
+#after-enter .member-who-dvd-frame:hover .member-who-dvd{
+  box-shadow:0 10px 28px #17171426;
+}
