@@ -346,6 +346,48 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   #after-enter .member-archive-niche .tile-icon{transition:none}
 }
 
+
+/* Satoshi Wizard socials — matched to the My Niches profile cards. */
+.member-socials[hidden]{display:none!important}
+#after-enter .member-socials{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:14px;
+  margin-top:18px;
+  width:min(100%,360px);
+  max-width:360px;
+}
+#after-enter .member-socials a{
+  position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;
+  min-width:0;min-height:82px;padding:14px 16px;
+  border:1px solid #e8e8e3;border-radius:18px;background:#fff;color:#151515;
+  text-decoration:none;box-shadow:0 8px 24px #17171708;overflow:hidden;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .28s;
+}
+#after-enter .member-socials a:before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .28s;
+  background:radial-gradient(ellipse at 100% 0%,#25f4ee24,transparent 48%),radial-gradient(ellipse at 0% 100%,#fe2c5520,transparent 48%);
+}
+#after-enter .member-socials a:hover{transform:translateY(-5px);box-shadow:0 16px 34px #17171715;border-color:#d6d6d0}
+#after-enter .member-socials a:hover:before{opacity:1}
+#after-enter .member-socials .social-icon{
+  width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;
+  border-radius:15px;color:#fff;background:#111;box-shadow:0 5px 14px #00000020;
+}
+#after-enter .member-socials .social-icon svg{width:27px;height:27px;display:block}
+#after-enter .member-socials .social-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:5px}
+#after-enter .member-socials .social-platform{font:700 16px/1.1 Inter,Arial,sans-serif;letter-spacing:-.02em;color:#171717}
+#after-enter .member-socials .social-handle{font:11px/1.4 'DM Mono',monospace;color:#77766f;overflow-wrap:anywhere}
+#after-enter .member-socials .social-open{
+  width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;
+  border:1px solid #e9e9e4;border-radius:50%;color:#6c6c66;font:17px/1 Arial,sans-serif;
+  transition:transform .25s,background .25s,color .25s;
+}
+#after-enter .member-socials a:hover .social-open{transform:translate(2px,-2px);background:#171717;color:#fff;border-color:#171717}
+#after-enter .member-socials a:focus-visible{outline:3px solid #8ca6c7;outline-offset:4px}
+@media(max-width:760px){#after-enter .member-socials{width:min(100%,360px);margin-top:14px}}
+@media(prefers-reduced-motion:reduce){#after-enter .member-socials a,#after-enter .member-socials a:before,#after-enter .member-socials .social-open{transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -370,6 +412,12 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   <div class="after-copy" id="member-copy">
     <h2 class="after-name" id="member-name">KAIRO</h2>
     <p class="after-bio" id="member-bio">somewhere between figuring it out and making it happen.</p>
+    <div class="who-socials member-socials" id="member-socials" aria-label="Satoshi Wizard social media" hidden>
+      <a class="social-tiktok" href="https://www.tiktok.com/@Satoshiwizard" target="_blank" rel="noopener noreferrer" aria-label="Open Satoshi Wizard's TikTok profile @Satoshiwizard">
+        <span class="social-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.7 3.2c.35 2.4 1.7 3.9 4.1 4.35v3.05a9.3 9.3 0 0 1-4.1-1.25v6.15a6.35 6.35 0 1 1-6.35-6.35c.42 0 .83.04 1.22.12v3.2a3.2 3.2 0 1 0 1.95 2.95V3.2h3.18Z" fill="currentColor"/></svg></span>
+        <span class="social-copy"><span class="social-platform">TikTok</span><span class="social-handle">@Satoshiwizard</span></span><span class="social-open" aria-hidden="true">↗</span>
+      </a>
+    </div>
     <div class="member-nav" aria-label="Browse team members">
       <button class="member-arrow" id="member-prev" type="button" aria-label="Previous teammate">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -412,6 +460,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   const profileBio = document.getElementById("member-bio");
   const memberCount = document.getElementById("member-count");
   const dvdImage = document.querySelector(".member-who-dvd");
+  const memberSocials = document.getElementById("member-socials");
   const required = [intro, profile, enterButton, backButton, profileImage, profileCopy,
     profileName, profileBio, memberCount, dvdImage,
     document.getElementById("member-prev"), document.getElementById("member-next")];
@@ -433,7 +482,8 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
       image: "Assets/faec013db4fa9e8585cd24beae2c5ab7.jpg",
       alt: "Satoshi Wizard profile artwork",
       bio: "Not everything needs an explanation.",
-      dvd: "Assets/5c7e3cec6bb76bef07dcf54b2793a959.jpg"
+      dvd: "Assets/5c7e3cec6bb76bef07dcf54b2793a959.jpg",
+      socials: true
     }
   ];
 
@@ -465,6 +515,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
     profileName.textContent = member.name;
     profileBio.textContent = member.bio;
     profileBio.hidden = !member.bio;
+    memberSocials.hidden = !member.socials;
     if (member.dvd) {
       dvdImage.src = member.dvd;
       dvdImage.alt = "Satoshi Wizard spinning DVD artwork";
