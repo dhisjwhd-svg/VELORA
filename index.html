@@ -896,7 +896,7 @@ body{overflow-x:clip}
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
   </div>
-  <div class="art"><img src="Assets/waguri.jpg" alt=""></div>
+  <div class="art"><img src="asset/photos/waguri.jpg" alt=""></div>
 </main>
 
 <section id="choice-page" aria-label="Entrelia, our shared VELORA space" aria-hidden="true">
@@ -958,7 +958,7 @@ body{overflow-x:clip}
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     BACK
   </button>
-  <div class="after-art"><img id="member-image" src="Assets/persona3.jpg" alt="Kairo profile artwork" decoding="async"></div>
+  <div class="after-art"><img id="member-image" src="asset/photos/persona3.jpg" alt="Kairo profile artwork" decoding="async"></div>
   <div class="after-copy" id="member-copy">
     <h2 class="after-name" id="member-name">KAIRO</h2>
     <p class="after-bio" id="member-bio">somewhere between figuring it out and making it happen.</p>
@@ -980,7 +980,7 @@ body{overflow-x:clip}
   </div>
   <section class="corner-section member-who-niche" id="member-who">
    <div class="member-who-heading"><span class="corner-kicker">A LITTLE INTRODUCTION</span><h2>WHO AM I</h2><p class="member-who-description" id="member-who-description" hidden></p></div>
-   <div class="member-who-dvd-frame"><img class="member-who-dvd" src="Assets/0060ae3d71cff7ce5ba27cb4447acabf.jpg" alt="DVD artwork" loading="lazy" decoding="async"></div>
+   <div class="member-who-dvd-frame"><img class="member-who-dvd" src="asset/photos/0060ae3d71cff7ce5ba27cb4447acabf.jpg" alt="DVD artwork" loading="lazy" decoding="async"></div>
   </section>
   <a class="moon-ecrin-link" id="moon-ecrin-link" href="https://dhisjwhd-svg.github.io/Niche/" target="_blank" rel="noopener noreferrer" hidden aria-label="Open Écrin, Moon's personal corner">
     <span class="moon-ecrin-index">MOON'S PERSONAL CORNER</span>
@@ -1032,17 +1032,17 @@ body{overflow-x:clip}
     },
     {
       name: "KAIRO",
-      image: "Assets/persona3.jpg",
+      image: "asset/photos/persona3.jpg",
       alt: "Kairo profile artwork",
       bio: "somewhere between figuring it out and making it happen.",
       whoBio: "I’m just someone who does their own thing. I love listening to music, gaming, and chilling, and I like letting things unfold naturally."
     },
     {
       name: "SATOSHI WIZARD",
-      image: "Assets/faec013db4fa9e8585cd24beae2c5ab7.jpg",
+      image: "asset/photos/faec013db4fa9e8585cd24beae2c5ab7.jpg",
       alt: "Satoshi Wizard profile artwork",
       bio: "Not everything needs an explanation.",
-      dvd: "Assets/5c7e3cec6bb76bef07dcf54b2793a959.jpg",
+      dvd: "asset/photos/5c7e3cec6bb76bef07dcf54b2793a959.jpg",
       whoBio: "Hey, I’m Satoshi, originally Sun D. Flower. Life can be strange and difficult, but faith without works is dead. Keep growing, and you’ll reach greater heights than ever before.",
       socials: "satoshi"
     }
@@ -1087,7 +1087,7 @@ body{overflow-x:clip}
     } else {
       memberSocials.innerHTML = "";
     }
-    dvdImage.src = member.dvd || "Assets/0060ae3d71cff7ce5ba27cb4447acabf.jpg";
+    dvdImage.src = member.dvd || "asset/photos/0060ae3d71cff7ce5ba27cb4447acabf.jpg";
     dvdImage.alt = member.name + " spinning DVD artwork";
     memberCount.textContent = String(activeMember + 1).padStart(2, "0") +
       " / " + String(members.length).padStart(2, "0");
