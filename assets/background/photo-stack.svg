@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1200" viewBox="0 0 1920 1200">
+  <defs>
+    <filter id="shadow" x="-35%" y="-35%" width="170%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
+      <feOffset dx="0" dy="24" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dx="0" dy="11" result="offset"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <pattern id="grain" width="180" height="180" patternUnits="userSpaceOnUse">
+      <circle cx="17" cy="22" r="1" fill="#8c806d" opacity=".12"/>
+      <circle cx="83" cy="49" r=".8" fill="#8c806d" opacity=".1"/>
+      <circle cx="142" cy="117" r="1" fill="#8c806d" opacity=".1"/>
+      <circle cx="39" cy="153" r=".7" fill="#8c806d" opacity=".12"/>
+      <path d="M0 91h180" stroke="#b5a995" stroke-width=".5" opacity=".08"/>
+    </pattern>
+    <clipPath id="photoTokyo"><rect x="0" y="0" width="510" height="330"/></clipPath>
+    <clipPath id="photoFlower"><rect x="0" y="0" width="440" height="560"/></clipPath>
+    <clipPath id="photoOcean"><rect x="0" y="0" width="440" height="310"/></clipPath>
+    <clipPath id="photoBooks"><rect x="0" y="0" width="430" height="330"/></clipPath>
+    <clipPath id="photoPink"><rect x="0" y="0" width="390" height="500"/></clipPath>
+  </defs>
+
+  <rect width="1920" height="1200" fill="#e9e4da"/>
+  <rect width="1920" height="1200" fill="url(#grain)"/>
+  <path d="M0 870C360 760 620 970 940 850s620-110 980 10v340H0Z" fill="#ddd5c8" opacity=".22"/>
+  <path d="M90 170c280-110 520-80 720 20M1170 1040c240-70 440-50 650 10" fill="none" stroke="#c8bca9" stroke-width="2" opacity=".25"/>
+
+  <!-- Back print: Tokyo after dark -->
+  <g transform="translate(175 145) rotate(-8 275 195)" filter="url(#shadow)">
+    <rect x="-18" y="-18" width="546" height="414" fill="#fffdf8"/>
+    <g clip-path="url(#photoTokyo)">
+      <image xlink:href="https://images.unsplash.com/photo-1601042879364-f3947d3f9c16?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1400" width="510" height="330" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+    <text x="0" y="365" fill="#777064" font-family="Georgia,serif" font-size="20" letter-spacing="2">TOKYO, AFTER HOURS</text>
+    <text x="490" y="365" text-anchor="end" fill="#aaa092" font-family="monospace" font-size="12">01 / 05</text>
+  </g>
+
+  <!-- Back right print: ocean -->
+  <g transform="translate(1200 155) rotate(7 235 180)" filter="url(#shadow)">
+    <rect x="-18" y="-18" width="476" height="394" fill="#fffdf8"/>
+    <g clip-path="url(#photoOcean)">
+      <image xlink:href="https://images.unsplash.com/photo-1456298964505-ef9e1a638209?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1200" width="440" height="310" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+    <text x="0" y="350" fill="#777064" font-family="Georgia,serif" font-size="19" letter-spacing="2">SALT / LIGHT</text>
+    <text x="420" y="350" text-anchor="end" fill="#aaa092" font-family="monospace" font-size="12">02 / 05</text>
+  </g>
+
+  <!-- Left lower print: monochrome flower -->
+  <g transform="translate(80 690) rotate(6 235 190)" filter="url(#softShadow)">
+    <rect x="-18" y="-18" width="476" height="624" fill="#fffdf8"/>
+    <g clip-path="url(#photoFlower)">
+      <image xlink:href="https://images.unsplash.com/photo-1668972022223-8aba817ce671?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1200" width="440" height="560" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+    <text x="0" y="590" fill="#777064" font-family="Georgia,serif" font-size="18" letter-spacing="2">A QUIET THING</text>
+  </g>
+
+  <!-- Center hero print: soft pink flowers -->
+  <g transform="translate(690 315) rotate(-3 240 310)" filter="url(#shadow)">
+    <rect x="-24" y="-24" width="488" height="650" fill="#fffefa"/>
+    <g clip-path="url(#photoPink)">
+      <image xlink:href="https://images.unsplash.com/photo-1769867360185-0f91f999d571?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1200" width="390" height="500" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+    <text x="0" y="540" fill="#766c60" font-family="Georgia,serif" font-size="19" letter-spacing="2">SOMETHING IN BLOOM</text>
+    <text x="0" y="575" fill="#aaa092" font-family="monospace" font-size="12">A COLLECTION OF LITTLE MOMENTS</text>
+  </g>
+
+  <!-- Right lower print: books and old maps -->
+  <g transform="translate(1320 685) rotate(-7 230 180)" filter="url(#softShadow)">
+    <rect x="-18" y="-18" width="466" height="394" fill="#fffdf8"/>
+    <g clip-path="url(#photoBooks)">
+      <image xlink:href="https://images.unsplash.com/photo-1796066057052-c88fcf3fa344?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1200" width="430" height="330" preserveAspectRatio="xMidYMid slice"/>
+    </g>
+    <text x="0" y="350" fill="#777064" font-family="Georgia,serif" font-size="18" letter-spacing="2">NOTES TO KEEP</text>
+  </g>
+
+  <!-- Washi tape details -->
+  <g opacity=".78" filter="url(#softShadow)">
+    <path d="M390 124l170-18 16 44-170 18Z" fill="#d6c5a8" opacity=".75"/>
+    <path d="M1430 130l140 18-8 38-140-18Z" fill="#e4c9c1" opacity=".75"/>
+    <path d="M1005 280l145-12 12 38-145 12Z" fill="#d5d7ca" opacity=".78"/>
+  </g>
+  <g fill="#7d7468" opacity=".7" font-family="Georgia,serif" font-style="italic">
+    <text x="1000" y="1080" font-size="24" letter-spacing="3">collected, not curated.</text>
+  </g>
+</svg>
