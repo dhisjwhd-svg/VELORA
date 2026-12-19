@@ -191,7 +191,8 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
       name: "SATOSHI WIZARD",
       image: "Assets/faec013db4fa9e8585cd24beae2c5ab7.jpg",
       alt: "Satoshi Wizard profile artwork",
-      bio: "Not everything needs an explanation."
+      bio: "Not everything needs an explanation.",
+      dvd: "Assets/5c7e3cec6bb76bef07dcf54b2793a959.jpg"
     }
   ];
 
@@ -201,6 +202,10 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   members.forEach((member) => {
     const preload = new Image();
     preload.src = member.image;
+    if (member.dvd) {
+      const dvdPreload = new Image();
+      dvdPreload.src = member.dvd;
+    }
   });
 
   function updateMember(index, animate = true) {
@@ -219,6 +224,13 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
     profileName.textContent = member.name;
     profileBio.textContent = member.bio;
     profileBio.hidden = !member.bio;
+    if (member.dvd) {
+      dvdImage.src = member.dvd;
+      dvdImage.alt = "Satoshi Wizard spinning DVD artwork";
+    } else {
+      dvdImage.src = "Assets/0060ae3d71cff7ce5ba27cb4447acabf.jpg";
+      dvdImage.alt = "Kairo spinning DVD artwork";
+    }
     memberCount.textContent = String(activeMember + 1).padStart(2, "0") +
       " / " + String(members.length).padStart(2, "0");
 
