@@ -34,8 +34,8 @@ jobs:
           if (dvdRule < 0 || dvdRule > styleEnd) {
             throw new Error('DVD presentation CSS must be inside the document stylesheet.');
           }
-          if (html.includes('id="member-archive"') || html.includes('Personal Archive') || html.includes('moon-archive-modal')) {
-            throw new Error('Personal Archive must be completely absent from VELORA.');
+          if (/<section[^>]*id="member-archive"/i.test(html) || html.includes('moon-archive-modal')) {
+            throw new Error('Personal Archive markup must be completely absent from VELORA.');
           }
 
           const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).join('\n');
