@@ -21,15 +21,15 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('index.html', 'utf8');
-          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(match => match[1]);
           const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
 
-          const script = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).join('\\n');
+          const script = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map(match => match[1]).join('\n');
           if (!script.trim()) throw new Error('No application JavaScript found.');
           new Function(script);
 
-          const assets = [...html.matchAll(/(?:src|href)=["'](Assets\\/[^"']+)["']/g)].map(match => match[1]);
+          const assets = [...html.matchAll(/(?:src|href)=["'](Assets\/[^"']+)["']/g)].map(match => match[1]);
           for (const asset of assets) {
             if (!fs.existsSync(asset)) throw new Error('Missing local asset: ' + asset);
           }
@@ -61,7 +61,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: \${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: [build, validate]
     steps:
