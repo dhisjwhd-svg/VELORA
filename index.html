@@ -1018,6 +1018,7 @@ body{overflow-x:clip}
   document.getElementById("soon-choice").addEventListener("click", showComingSoon);
   window.addEventListener("message", (event) => {
     if (event.origin !== window.location.origin || !event.data) return;
+    if (event.data.type === "velora-moon-prev") updateMember(activeMember - 1);
     if (event.data.type === "velora-moon-next") updateMember(activeMember + 1);
     if (event.data.type === "velora-moon-back") showMenu();
     if (event.data.type === "velora-moon-height" && Number.isFinite(event.data.height)) {
