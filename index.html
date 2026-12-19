@@ -26,7 +26,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
 #after-enter{display:none;min-height:100vh;width:min(1440px,100%);margin:auto;padding:clamp(28px,6vw,88px);align-items:center;justify-content:flex-start;gap:clamp(48px,9vw,132px);position:relative}
-#after-enter.visible{display:flex;flex-wrap:wrap;align-items:center;animation:afterReveal .75s var(--ease) both}
+#after-enter.visible{display:flex;flex-wrap:wrap;align-items:center;animation:afterReveal .75s var(--ease) both}#member-who,#member-archive{flex:1 1 100%;width:100%}
 .back-button{position:absolute;top:clamp(22px,4vw,48px);right:clamp(24px,6vw,88px);display:inline-flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #222;background:#fff;color:var(--ink);font:600 10px/1 Manrope,Arial,sans-serif;letter-spacing:.18em;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
 .back-button svg{width:16px;height:16px;transition:transform .2s ease}
 .back-button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
@@ -227,6 +227,8 @@ function showMember(index){
   const bio=document.getElementById("member-bio");
   bio.textContent=member.bio;
   bio.hidden=!member.bio;
+  document.getElementById("member-who-name").textContent=member.name;
+  document.getElementById("member-who-bio").textContent=member.bio;
   document.getElementById("member-count").innerHTML=String(activeMember+1).padStart(2,"0")+" <i>/</i> "+String(members.length).padStart(2,"0");
   void image.offsetWidth;
   image.classList.add("switching");
