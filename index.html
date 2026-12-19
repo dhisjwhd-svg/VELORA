@@ -8,16 +8,25 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#fff}
-body{min-height:100vh;color:#171717;font-family:Arial,Helvetica,sans-serif}
+body{min-height:100vh;color:#171717;font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
 main{min-height:100vh;width:min(1440px,100%);margin:auto;padding:clamp(28px,6vw,88px);display:grid;grid-template-columns:1fr minmax(280px,43%);align-items:center;gap:clamp(36px,7vw,110px)}
-h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:800;letter-spacing:-.095em;line-height:.82}
-.art{width:100%;max-width:540px;justify-self:end;padding:13px;background:#fff;border:3px solid #171717;box-shadow:12px 12px 0 #171717;transform:rotate(1deg);position:relative;overflow:hidden}
+h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:800;letter-spacing:-.095em;line-height:.82;opacity:0;transform:translateY(34px);animation:titleReveal 1s cubic-bezier(.2,.75,.2,1) .72s forwards}
+.art{width:100%;max-width:540px;justify-self:end;padding:13px;background:#fff;border:3px solid #171717;box-shadow:12px 12px 0 #171717;transform:rotate(1deg) translateY(38px) scale(.97);position:relative;overflow:hidden;opacity:0;animation:artReveal 1.15s cubic-bezier(.16,.8,.2,1) 1s forwards}
 .art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
+.intro-transition{position:fixed;inset:0;z-index:5;pointer-events:none;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr)}
+.intro-transition span{background:#171717;transform:scaleY(1);transform-origin:top;animation:tileOpen .72s cubic-bezier(.76,0,.24,1) forwards}
+.intro-transition span:nth-child(2n){animation-delay:.045s;transform-origin:bottom}
+.intro-transition span:nth-child(3n){animation-delay:.09s}
+@keyframes tileOpen{to{transform:scaleY(0)}}
+@keyframes titleReveal{to{opacity:1;transform:translateY(0)}}
+@keyframes artReveal{to{opacity:1;transform:rotate(1deg) translateY(0) scale(1)}}
 @media(max-width:700px){main{grid-template-columns:1fr;align-content:center;gap:38px;padding:34px 26px}h1{font-size:clamp(76px,19vw,132px)}.art{width:min(100%,430px);justify-self:center}.art img{max-height:56vh}}
+@media(prefers-reduced-motion:reduce){.intro-transition{display:none}h1,.art{opacity:1;transform:none;animation:none}}
 </style>
 </head>
 <body>
+<div class="intro-transition" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 <main>
 <h1>VELORA</h1>
 <div class="art"><img src="Assets/waguri.jpg" alt=""></div>
