@@ -93,6 +93,8 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .corner-empty{margin-top:22px;padding:24px;border:1px dashed #d9d9d2;color:#85857d;font-size:12px;line-height:1.7}
 .corner-footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0 10px;border-top:1px solid #e9e9e3;color:#999990;font-size:9px;letter-spacing:.18em}
 @keyframes cornerPageIn{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+.corner-member-nav{display:flex;align-items:center;gap:14px;margin-top:24px}.corner-member-nav .member-arrow{width:38px;height:38px}.corner-inner.member-changing .corner-hero,.corner-inner.member-changing #corner-who,.corner-inner.member-changing .corner-archive{animation:cornerContentSwap .42s var(--ease) both}@keyframes cornerContentSwap{from{opacity:.25;transform:translateY(10px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.corner-inner.member-changing .corner-hero,.corner-inner.member-changing #corner-who,.corner-inner.member-changing .corner-archive{animation:none}}
 @keyframes cornerOrbit{to{transform:rotate(360deg)}}
 @media(max-width:700px){#corner-view{padding:20px 24px}.corner-section{grid-template-columns:1fr;gap:22px}.corner-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.corner-archive-card{min-height:155px;padding:17px}.corner-archive-card strong{font-size:19px}.corner-archive-heading{display:block}.corner-archive-heading p{margin-top:14px}.corner-title{font-size:clamp(58px,15vw,100px)}.corner-portrait{width:min(100%,360px);max-width:100%;height:220px;margin:28px 0 0}}
 @media(max-width:420px){.corner-archive-grid{grid-template-columns:1fr}.corner-archive-card{min-height:130px}}
@@ -151,7 +153,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 
 <section id="corner-view" aria-label="Teammate corner">
  <div class="corner-inner">
-  <header class="corner-top"><button class="corner-back" id="corner-back" type="button">← BACK TO TEAM</button><span class="corner-meta" id="corner-top-meta">VELORA / MEMBER SPACE</span></header>
+  <header class="corner-top"><button class="corner-back" id="corner-back" type="button">← BACK TO INTRO</button><span class="corner-meta" id="corner-top-meta">VELORA / MEMBER SPACE</span></header>
   <section class="corner-hero">
    <span class="corner-kicker">A PLACE TO START</span>
    <div class="corner-title-row">
@@ -159,6 +161,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
     <h1 class="corner-title" id="corner-title">KAIRO</h1><img class="corner-portrait" id="corner-portrait" src="Assets/persona3.jpg" alt="Kairo profile artwork">
    </div>
    <p id="corner-tagline">A personal space for the things that make me, me.</p>
+   <div class="corner-member-nav" aria-label="Browse team members"><button class="member-arrow" id="corner-prev" type="button" aria-label="Previous teammate"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span class="member-count" id="corner-count">01 <i>/</i> 02</span><button class="member-arrow" id="corner-next" type="button" aria-label="Next teammate"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
    <span class="corner-scroll">SCROLL TO DISCOVER</span>
   </section>
   <section class="corner-section" id="corner-who">
@@ -205,7 +208,8 @@ function openCorner(){
 
 document.getElementById("corner-back").addEventListener("click",()=>{
  cornerView.classList.remove("visible");
- document.getElementById("after-enter").classList.add("visible");
+ intro.style.display="grid";intro.style.pointerEvents="auto";intro.style.opacity="0";intro.style.transform="translateY(10px) scale(.99)";
+ requestAnimationFrame(()=>{intro.style.opacity="1";intro.style.transform="none";});
  window.scrollTo({top:0,behavior:"instant"});
 });
 
@@ -230,35 +234,29 @@ function showMember(index){
   document.getElementById("member-who-name").textContent=member.name;
   document.getElementById("member-who-bio").textContent=member.bio;
   document.getElementById("member-count").innerHTML=String(activeMember+1).padStart(2,"0")+" <i>/</i> "+String(members.length).padStart(2,"0");
+  document.getElementById("corner-title").textContent=member.name;
+  const cornerPortrait=document.getElementById("corner-portrait");cornerPortrait.src=member.image;cornerPortrait.alt=member.alt;
+  document.getElementById("corner-who-name").textContent=member.name;
+  document.getElementById("corner-footer-name").textContent=member.name;
+  document.getElementById("corner-top-meta").textContent="VELORA / "+member.name;
+  document.getElementById("corner-bio").textContent=member.bio||"A little introduction coming soon.";
+  document.getElementById("corner-tagline").textContent="Scroll down and get to know "+member.name+".";
+  document.getElementById("corner-empty").textContent=member.name+"'s personal archive is ready for their own collections and entries.";
+  document.getElementById("corner-count").innerHTML=String(activeMember+1).padStart(2,"0")+" <i>/</i> "+String(members.length).padStart(2,"0");
+  const cornerInner=cornerView.querySelector(".corner-inner");cornerInner.classList.remove("member-changing");void cornerInner.offsetWidth;cornerInner.classList.add("member-changing");
   void image.offsetWidth;
   image.classList.add("switching");
   copy.classList.add("switching");
 }
 document.getElementById("member-prev").addEventListener("click",()=>showMember(activeMember-1));
 document.getElementById("member-next").addEventListener("click",()=>showMember(activeMember+1));
+document.getElementById("corner-prev").addEventListener("click",()=>showMember(activeMember-1));
+document.getElementById("corner-next").addEventListener("click",()=>showMember(activeMember+1));
 document.getElementById("enter").addEventListener("click",()=>{
-  intro.style.opacity="0";
-  intro.style.transform="translateY(-10px) scale(.99)";
-  intro.style.pointerEvents="none";
-  setTimeout(()=>{
-    intro.style.display="none";
-    document.body.style.background="#fff";
-    document.documentElement.style.background="#fff";
-    document.getElementById("after-enter").classList.add("visible");
-  },550);
+  intro.style.opacity="0";intro.style.transform="translateY(-10px) scale(.99)";intro.style.pointerEvents="none";
+  setTimeout(()=>{intro.style.display="none";document.body.style.background="#fff";document.documentElement.style.background="#fff";openCorner();},550);
 });
-document.getElementById("back").addEventListener("click",()=>{
-  const after=document.getElementById("after-enter");
-  after.classList.remove("visible");
-  intro.style.display="grid";
-  intro.style.opacity="0";
-  intro.style.transform="translateY(10px) scale(.99)";
-  intro.style.pointerEvents="auto";
-  requestAnimationFrame(()=>{
-    intro.style.opacity="1";
-    intro.style.transform="none";
-  });
-});
+// The active profile page returns directly to the intro through BACK TO INTRO.
 </script>
 </body>
 </html>
