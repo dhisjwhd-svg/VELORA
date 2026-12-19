@@ -70,7 +70,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .member-who-niche{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1fr);align-items:center;gap:clamp(28px,7vw,100px);width:100%;padding:clamp(58px,8vw,104px) 0;border-top:1px solid #e8e7e2;border-bottom:1px solid #e8e7e2;margin-top:clamp(32px,5vw,64px)}
 .member-who-heading .corner-kicker,.member-archive-topline .corner-kicker{display:flex;align-items:center;gap:12px;font:500 9px/1.5 'DM Mono',monospace;letter-spacing:.2em;color:#85857f}
 .member-who-heading .corner-kicker:before,.member-archive-topline .corner-kicker:before{content:'';width:22px;height:1px;background:#c9c9c2}
-.member-who-heading h2{margin:18px 0 0;font:800 clamp(58px,8vw,104px)/.88 Manrope,Arial,sans-serif;letter-spacing:-.095em;color:#101010}
+.member-who-heading h2{margin:18px 0 0;font:800 clamp(58px,8vw,104px)/.88 Manrope,Arial,sans-serif;letter-spacing:-.095em;color:#101010}\n.member-who-description{max-width:440px;margin:22px 0 0;color:#777;font:400 14px/1.9 Manrope,Arial,sans-serif;letter-spacing:0}
 .member-who-niche .corner-who-copy{max-width:560px;padding-top:24px}
 .member-who-niche .corner-who-copy h3{margin:0 0 14px;font:800 clamp(30px,4vw,48px)/.98 Manrope,Arial,sans-serif;letter-spacing:-.075em;color:#111}
 .member-who-niche .corner-who-copy p{margin:0;color:#777;font:400 14px/1.9 Manrope,Arial,sans-serif;max-width:540px}
@@ -429,7 +429,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
     </div>
   </div>
   <section class="corner-section member-who-niche" id="member-who">
-   <div class="member-who-heading"><span class="corner-kicker">A LITTLE INTRODUCTION</span><h2>WHO AM I</h2></div>
+   <div class="member-who-heading"><span class="corner-kicker">A LITTLE INTRODUCTION</span><h2>WHO AM I</h2><p class="member-who-description" id="member-who-description" hidden></p></div>
    <div class="member-who-dvd-frame"><img class="member-who-dvd" src="Assets/0060ae3d71cff7ce5ba27cb4447acabf.jpg" alt="DVD artwork" loading="lazy" decoding="async"></div>
   </section>
   <section class="corner-archive member-archive-niche" id="member-archive">
@@ -459,6 +459,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   const profileBio = document.getElementById("member-bio");
   const memberCount = document.getElementById("member-count");
   const dvdImage = document.querySelector(".member-who-dvd");
+  const whoDescription = document.getElementById("member-who-description");
   const memberSocials = document.getElementById("member-socials");
   const required = [intro, profile, enterButton, backButton, profileImage, profileCopy,
     profileName, profileBio, memberCount, dvdImage,
@@ -474,7 +475,8 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
       name: "KAIRO",
       image: "Assets/persona3.jpg",
       alt: "Kairo profile artwork",
-      bio: "somewhere between figuring it out and making it happen."
+      bio: "somewhere between figuring it out and making it happen.",
+      whoBio: "I’m just someone who does their own thing. I love listening to music, gaming, and chilling, and I like letting things unfold naturally."
     },
     {
       name: "SATOSHI WIZARD",
@@ -514,6 +516,8 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
     profileName.textContent = member.name;
     profileBio.textContent = member.bio;
     profileBio.hidden = !member.bio;
+    whoDescription.textContent = member.whoBio || "";
+    whoDescription.hidden = !member.whoBio;
     memberSocials.hidden = !member.socials;
     if (member.dvd) {
       dvdImage.src = member.dvd;
