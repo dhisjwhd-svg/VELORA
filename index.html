@@ -975,24 +975,12 @@ body{overflow-x:clip}
 
   function setArchiveMode(member) {
     const isMoon = Boolean(member.archive);
-    archiveCount.textContent = isMoon ? "06" : "05";
-    archiveSubtitle.textContent = isMoon ? "Six parts of my world, collected in one place." : "Five parts of my world, collected in one place.";
+    archiveCount.textContent = "05";
+    archiveSubtitle.textContent = "Five parts of my world, collected in one place.";
     const archiveTopline = document.querySelector(".member-archive-topline .corner-kicker");
-    if (archiveTopline) archiveTopline.textContent = isMoon ? "THE PERSONAL INDEX / 001–006" : "THE PERSONAL INDEX / 001–005";
-    let projects = archiveGrid.querySelector("[data-archive-projects]");
-    if (isMoon && !projects) {
-      projects = document.createElement("article");
-      projects.className = "corner-archive-card";
-      projects.setAttribute("data-archive-projects", "");
-      projects.innerHTML = '<span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="1.8"/><path d="M8 21h8M12 17v4M7 8h4M7 11h7M16 8h1"/></svg></span><span class="tile-index">03</span><strong>Projects</strong><small>Things I’ve made on the web</small>';
-      archiveGrid.insertBefore(projects, archiveGrid.children[2] || null);
-    } else if (!isMoon && projects) {
-      projects.remove();
-    }
-    const categories = {"Artist":"Artist","Apps":"Apps","Books & Manga":"Books & Manga","Games":"Games","Instruments":"Instruments","Projects":"Projects"};
-    archiveGrid.querySelectorAll(".corner-archive-card").forEach((card, index) => {
-      const number = card.querySelector(".tile-index");
-      if (isMoon && number) number.textContent = String(index + 1).padStart(2, "0");
+    if (archiveTopline) archiveTopline.textContent = "THE PERSONAL INDEX / 001–005";
+    const categories = {"Artist":"Artist","Apps":"Apps","Books & Manga":"Books & Manga","Games":"Games","Instruments":"Instruments"};
+    archiveGrid.querySelectorAll(".corner-archive-card").forEach((card) => {
       const label = card.querySelector("strong")?.textContent?.trim();
       const category = categories[label];
       if (isMoon && category) {
@@ -1010,7 +998,7 @@ body{overflow-x:clip}
   }
 
   function openMoonArchive(category) {
-    const allowed = ["Artist","Apps","Projects","Books & Manga","Games","Instruments"];
+    const allowed = ["Artist","Apps","Books & Manga","Games","Instruments"];
     if (!allowed.includes(category)) return;
     archiveFrame.src = "https://dhisjwhd-svg.github.io/Niche/Welcome/?category=" + encodeURIComponent(category);
     archiveModal.hidden = false;
