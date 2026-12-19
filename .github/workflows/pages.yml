@@ -11,6 +11,42 @@ concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate HTML, JavaScript, assets, and required VELORA content
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('index.html', 'utf8');
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(match => match[1]);
+          const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
+          if (duplicates.length) throw new Error('Duplicate HTML IDs: ' + [...new Set(duplicates)].join(', '));
+
+          const script = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)].map(match => match[1]).join('\\n');
+          if (!script.trim()) throw new Error('No application JavaScript found.');
+          new Function(script);
+
+          const assets = [...html.matchAll(/(?:src|href)=["'](Assets\\/[^"']+)["']/g)].map(match => match[1]);
+          for (const asset of assets) {
+            if (!fs.existsSync(asset)) throw new Error('Missing local asset: ' + asset);
+          }
+
+          const required = [
+            'VELORA', 'WHO AM I', 'Personal Archive', 'Artist', 'Apps', 'Projects',
+            'Books &amp; Manga', 'Games', 'Instruments', 'KAIRO', 'SATOSHI WIZARD',
+            'member-prev', 'member-next', 'member-who-dvd'
+          ];
+          for (const item of required) {
+            if (!html.includes(item)) throw new Error('Required site content missing: ' + item);
+          }
+          if (html.includes('corner-view') || html.includes('member-who-name')) {
+            throw new Error('Obsolete duplicate profile system remains in the page.');
+          }
+          console.log('VELORA validation passed: unique IDs, valid JavaScript, local assets, and requested sections.');
+          NODE
   build:
     runs-on: ubuntu-latest
     steps:
@@ -27,7 +63,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [build, validate]
     steps:
       - name: Deploy
         id: deployment
