@@ -388,6 +388,26 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 @media(max-width:760px){#after-enter .member-socials{width:min(100%,360px);margin-top:14px}}
 @media(prefers-reduced-motion:reduce){#after-enter .member-socials a,#after-enter .member-socials a:before,#after-enter .member-socials .social-open{transition:none!important}}
 
+
+
+/* DVD presentation: keep both members' artwork circular, with no rectangular frame. */
+#after-enter .member-who-dvd-frame,
+#after-enter .member-who-dvd-frame:hover{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:620px;height:clamp(220px,23vw,290px);min-height:0;
+  margin:0;padding:0;overflow:visible;border:0;border-radius:0;
+  background:transparent;box-shadow:none;transform:none;animation:none;
+}
+#after-enter .member-who-dvd-frame::before,
+#after-enter .member-who-dvd-frame::after{content:none!important;display:none!important}
+#after-enter .member-who-dvd{display:block;position:relative;z-index:1;
+  width:min(100%,260px);height:auto;max-width:260px;aspect-ratio:1/1;
+  border:0;outline:0;border-radius:50%;object-fit:cover;
+  box-shadow:0 8px 22px #17171420;animation:memberDvdSpin 14s linear infinite;
+}
+#after-enter .member-who-dvd-frame:hover .member-who-dvd{box-shadow:0 10px 28px #17171426}
+@media(max-width:760px){#after-enter .member-who-dvd-frame{width:100%;height:clamp(220px,58vw,290px);max-width:480px;margin:0 auto;padding:0}#after-enter .member-who-dvd{width:min(58vw,250px);height:auto;max-width:250px}}
+@media(prefers-reduced-motion:reduce){#after-enter .member-who-dvd-frame,#after-enter .member-who-dvd{animation:none!important;transition:none!important;transform:none!important}}
 </style>
 </head>
 <body>
@@ -433,14 +453,14 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
    <div class="member-who-dvd-frame"><img class="member-who-dvd" src="Assets/0060ae3d71cff7ce5ba27cb4447acabf.jpg" alt="DVD artwork" loading="lazy" decoding="async"></div>
   </section>
   <section class="corner-archive member-archive-niche" id="member-archive">
-   <div class="member-archive-topline"><span class="corner-kicker">THE PERSONAL INDEX / 001–006</span></div>
-   <div class="corner-archive-heading"><div><h2>Personal Archive</h2><p>Six parts of my world, collected in one place.</p></div><div class="member-archive-count"><strong>06</strong><span>COLLECTIONS</span></div></div>
+   <div class="member-archive-topline"><span class="corner-kicker">THE PERSONAL INDEX / 001–005</span></div>
+   <div class="corner-archive-heading"><div><h2>Personal Archive</h2><p>Five parts of my world, collected in one place.</p></div><div class="member-archive-count"><strong>05</strong><span>COLLECTIONS</span></div></div>
    <div class="corner-archive-grid">
     <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 10.8-10.8a2 2 0 0 1 2.8 2.8L6.8 20.6 3 21l.4-3.8ZM13.5 7.5l3 3M3 21h18" /></svg></span><span class="tile-index">01</span><strong>Artist</strong><small>People &amp; creative voices</small></article>
     <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg></span><span class="tile-index">02</span><strong>Apps</strong><small>Tools I keep coming back to</small></article>
-    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="tile-index">04</span><strong>Books &amp; Manga</strong><small>Stories worth staying in</small></article>
-    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v9H4zM8 12h.01M12 12h.01M16 12h.01M7 17v2m10-2v2"/></svg></span><span class="tile-index">05</span><strong>Games</strong><small>Worlds I love to explore</small></article>
-    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg></span><span class="tile-index">06</span><strong>Instruments</strong><small>What I like to play</small></article>
+    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></svg></span><span class="tile-index">03</span><strong>Books &amp; Manga</strong><small>Stories worth staying in</small></article>
+    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v9H4zM8 12h.01M12 12h.01M16 12h.01M7 17v2m10-2v2"/></svg></span><span class="tile-index">04</span><strong>Games</strong><small>Worlds I love to explore</small></article>
+    <article class="corner-archive-card"><span class="tile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Zm12-2a3 3 0 1 1-3-3c1.7 0 3 1.3 3 3Z"/></svg></span><span class="tile-index">05</span><strong>Instruments</strong><small>What I like to play</small></article>
    </div>
   </section>
 </section>
@@ -582,31 +602,3 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 </script>
 </body>
 </html>
-
-/* Clean DVD presentation: remove the dark rectangular media bay for every member. */
-#after-enter .member-who-dvd-frame,
-#after-enter .member-who-dvd-frame:hover{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:0;
-  overflow:visible;
-  border:0;
-  border-radius:0;
-  background:transparent;
-  box-shadow:none;
-  transform:none;
-}
-#after-enter .member-who-dvd-frame::before,
-#after-enter .member-who-dvd-frame::after{
-  content:none;
-  display:none;
-}
-#after-enter .member-who-dvd{
-  border:0;
-  outline:0;
-  box-shadow:0 8px 22px #17171420;
-}
-#after-enter .member-who-dvd-frame:hover .member-who-dvd{
-  box-shadow:0 10px 28px #17171426;
-}
