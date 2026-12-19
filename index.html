@@ -26,8 +26,14 @@ button{cursor:pointer}
 .shell{width:min(1180px,calc(100% - 44px));margin:0 auto;padding:64px 0 90px}
 .eyebrow{font:11px 'DM Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:#898981;display:flex;align-items:center;gap:10px}
 .eyebrow:before{content:"";width:24px;height:1px;background:#a5a59d}
-.hero{display:grid;grid-template-columns:1fr auto;align-items:end;gap:35px;margin-bottom:42px}
-h1{font-size:clamp(56px,9vw,112px);line-height:.86;letter-spacing:-.095em;margin:22px 0 18px;font-weight:800}
+.hero{display:grid;grid-template-columns:1fr minmax(260px,390px);align-items:center;gap:clamp(30px,6vw,80px);margin-bottom:48px}
+.hero-copy-block{min-width:0}
+.hero-art{width:100%;justify-self:end}
+.hero-panel{position:relative;padding:12px;background:#fff;border:3px solid var(--ink);box-shadow:10px 11px 0 var(--ink);transform:rotate(1deg);overflow:hidden}
+.hero-panel:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
+.hero-panel img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;object-position:center}
+.hero-index{display:none}
+h1{font-size:clamp(64px,10vw,126px);line-height:.86;letter-spacing:-.095em;margin:22px 0 18px;font-weight:800}
 h1 em{font-style:normal;color:#a0a097}
 .hero-copy{font-size:14px;color:#77776f;line-height:1.8;max-width:430px;margin:0}
 .hero-index{font:11px 'DM Mono',monospace;color:#9b9b93;padding-bottom:8px;white-space:nowrap}
@@ -91,8 +97,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:20px;display
 .empty-state .symbol{font-size:26px;color:#b6b6ad;margin-bottom:10px}
 .empty-state h3{font-size:13px;margin:0 0 7px}
 .empty-state p{font-size:11px;color:#92928a;margin:0;line-height:1.7}
-@media(max-width:820px){.content-grid{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-card{margin:0}}
-@media(max-width:600px){.topbar{height:64px;padding:0 19px}.top-meta{font-size:9px}.shell{width:calc(100% - 34px);padding:45px 0 60px}.hero{grid-template-columns:1fr;gap:4px;margin-bottom:28px}h1{font-size:clamp(58px,17vw,90px);margin:18px 0 13px}.hero-index{display:none}.hero-copy{font-size:12px}.scan-card{padding:19px}.scan-card:after{opacity:.5}.input-row{flex-direction:column}.scan-btn{justify-content:space-between;padding:0 17px}.url-wrap{height:54px}.scan-btn{height:52px}.side-column{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.feature+.feature{border-left:0;border-top:1px solid var(--line)}footer{font-size:9px;flex-direction:column}.player-stage{min-height:190px}}
+@media(max-width:820px){.hero{grid-template-columns:1fr minmax(220px,300px);gap:24px}.content-grid{grid-template-columns:1fr}.side-column{display:grid;grid-template-columns:1fr 1fr;gap:12px}.side-card{margin:0}}
+@media(max-width:600px){.hero{grid-template-columns:1fr;gap:25px}.hero-art{justify-self:center;width:min(100%,360px)}.hero-panel img{max-height:310px}.topbar{height:64px;padding:0 19px}.top-meta{font-size:9px}.shell{width:calc(100% - 34px);padding:45px 0 60px}.hero{grid-template-columns:1fr;gap:4px;margin-bottom:28px}h1{font-size:clamp(58px,17vw,90px);margin:18px 0 13px}.hero-index{display:none}.hero-copy{font-size:12px}.scan-card{padding:19px}.scan-card:after{opacity:.5}.input-row{flex-direction:column}.scan-btn{justify-content:space-between;padding:0 17px}.url-wrap{height:54px}.scan-btn{height:52px}.side-column{grid-template-columns:1fr}.feature-strip{grid-template-columns:1fr}.feature+.feature{border-left:0;border-top:1px solid var(--line)}footer{font-size:9px;flex-direction:column}.player-stage{min-height:190px}}
 </style>
 </head>
 <body>
@@ -102,8 +108,8 @@ footer{border-top:1px solid var(--line);margin-top:70px;padding-top:20px;display
 </header>
 <main class="shell">
 <section class="hero">
-<div><div class="eyebrow">A new way to explore video</div><h1>Find the<br><em>frame.</em></h1><p class="hero-copy">Drop a video link. VELORA identifies supported sources, gathers available details, and opens the video in one focused space.</p></div>
-<div class="hero-index">V / 001<br>VIDEO DISCOVERY</div>
+<div class="hero-copy-block"><div class="eyebrow">A new way to explore video</div><h1>VELORA</h1><p class="hero-copy">Discover videos across the open web. Paste a link to scan supported sources, preview available content, and continue watching.</p></div>
+<div class="hero-art"><div class="hero-panel"><img src="Assets/waguri.jpg" alt="Featured manga portrait"></div></div>
 </section>
 <section class="scan-card" aria-labelledby="scanTitle">
 <div class="scan-head"><h2 id="scanTitle">Scan a video source</h2><span class="scan-tag">URL INSPECTOR · BETA</span></div>
