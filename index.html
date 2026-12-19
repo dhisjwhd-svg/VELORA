@@ -68,10 +68,11 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .corner-hero:before{content:"";position:absolute;z-index:-1;top:7%;right:-6%;width:clamp(270px,42vw,530px);aspect-ratio:1;border:1px solid #e9e9e2;border-radius:50%;box-shadow:0 0 0 24px #ededed55,0 0 0 62px #f0f0eb55;animation:cornerOrbit 34s linear infinite}
 .corner-hero:after{content:"";position:absolute;z-index:-1;right:10%;top:22%;width:7px;height:7px;border-radius:50%;background:#aaa99f;box-shadow:0 0 0 8px #aaa99f18,0 0 0 22px #aaa99f0b}
 .corner-hero .corner-kicker{display:block}
-.corner-title-row{display:flex;align-items:center;gap:clamp(12px,2vw,22px);margin-top:clamp(30px,5vh,54px)}
+.corner-title-row{position:relative;display:flex;align-items:center;gap:clamp(12px,2vw,22px);margin-top:clamp(30px,5vh,54px)}
 .corner-heart{width:clamp(30px,4.6vw,54px);height:clamp(30px,4.6vw,54px);flex:0 0 auto;filter:drop-shadow(0 5px 8px #00000012)}
 .corner-title{margin:0;font-family:Manrope,Arial,sans-serif;font-size:clamp(66px,11vw,138px);font-weight:800;letter-spacing:-.105em;line-height:.86;overflow-wrap:anywhere}
 .corner-title-row:after{content:"";position:absolute;left:0;bottom:18px;width:clamp(60px,9vw,112px);height:2px;background:#171715}
+.corner-portrait{position:relative;flex:0 1 clamp(220px,30vw,360px);width:clamp(220px,30vw,360px);height:clamp(190px,26vw,290px);max-width:42%;margin-left:auto;object-fit:cover;object-position:center 34%;border:7px solid #fff;outline:1px solid #e6e6df;box-shadow:15px 15px 0 #eeeee9,0 25px 65px #17171517;transform:rotate(2deg);animation:cornerPageIn .9s .15s both}
 .corner-hero>p{margin:clamp(34px,5vh,54px) 0 0;color:#77776f;font-size:13px;letter-spacing:.04em}
 .corner-scroll{display:block;margin-top:clamp(42px,7vh,70px);font-size:9px;letter-spacing:.22em;color:#85857d}
 .corner-section{display:grid;grid-template-columns:minmax(170px,.7fr) minmax(0,1.5fr);gap:clamp(28px,7vw,90px);padding:clamp(56px,9vw,100px) 0;border-top:1px solid #e9e9e3;align-items:start}
@@ -93,7 +94,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .corner-footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0 10px;border-top:1px solid #e9e9e3;color:#999990;font-size:9px;letter-spacing:.18em}
 @keyframes cornerPageIn{from{opacity:0;transform:translateY(14px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes cornerOrbit{to{transform:rotate(360deg)}}
-@media(max-width:700px){#corner-view{padding:20px 24px}.corner-section{grid-template-columns:1fr;gap:22px}.corner-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.corner-archive-card{min-height:155px;padding:17px}.corner-archive-card strong{font-size:19px}.corner-archive-heading{display:block}.corner-archive-heading p{margin-top:14px}.corner-title{font-size:clamp(58px,15vw,100px)}}
+@media(max-width:700px){#corner-view{padding:20px 24px}.corner-section{grid-template-columns:1fr;gap:22px}.corner-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.corner-archive-card{min-height:155px;padding:17px}.corner-archive-card strong{font-size:19px}.corner-archive-heading{display:block}.corner-archive-heading p{margin-top:14px}.corner-title{font-size:clamp(58px,15vw,100px)}.corner-portrait{width:min(100%,360px);max-width:100%;height:220px;margin:28px 0 0}}
 @media(max-width:420px){.corner-archive-grid{grid-template-columns:1fr}.corner-archive-card{min-height:130px}}
 @media(prefers-reduced-motion:reduce){#corner-view.visible,.corner-hero:before{animation:none}}
 
@@ -141,7 +142,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
    <span class="corner-kicker">A PLACE TO START</span>
    <div class="corner-title-row">
     <svg class="corner-heart" viewBox="0 0 48 48" fill="none" aria-hidden="true"><path d="M24 41.2 7.4 25.1C-1.1 16.8 4.1 4.9 14.1 5.2c4.5.1 7.6 2.8 9.9 6.3 2.3-3.5 5.4-6.2 9.9-6.3 10-.3 15.2 11.6 6.7 19.9L24 41.2Z" fill="#10100f"/><path d="M11.1 17.5c.9-3.3 3.3-5.1 6.1-5.3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="m17.8 25.1 4.1 4.2 8.8-9.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <h1 class="corner-title" id="corner-title">KAIRO</h1>
+    <h1 class="corner-title" id="corner-title">KAIRO</h1><img class="corner-portrait" id="corner-portrait" src="Assets/persona3.jpg" alt="Kairo profile artwork">
    </div>
    <p id="corner-tagline">A personal space for the things that make me, me.</p>
    <span class="corner-scroll">SCROLL TO DISCOVER</span>
@@ -153,12 +154,12 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   <section class="corner-archive">
    <div class="corner-archive-heading"><div><span class="corner-kicker">EXPLORE MY FAVORITES</span><h2>Personal Archive</h2></div><p>A collection of interests, projects, favorites, and little things worth keeping.</p></div>
    <div class="corner-archive-grid" id="corner-archive-grid">
-    <article class="corner-archive-card"><span class="tile-index">01</span><strong>Artist</strong><small>People &amp; creative voices</small><span class="tile-open">Explore collection ↗</span></article>
-    <article class="corner-archive-card"><span class="tile-index">02</span><strong>Apps</strong><small>Tools worth keeping around</small><span class="tile-open">Explore collection ↗</span></article>
-    <article class="corner-archive-card"><span class="tile-index">03</span><strong>Projects</strong><small>Things I've made</small><span class="tile-open">Explore collection ↗</span></article>
-    <article class="corner-archive-card"><span class="tile-index">04</span><strong>Books &amp; Manga</strong><small>Stories worth staying in</small><span class="tile-open">Explore collection ↗</span></article>
-    <article class="corner-archive-card"><span class="tile-index">05</span><strong>Games</strong><small>Worlds I love to explore</small><span class="tile-open">Explore collection ↗</span></article>
-    <article class="corner-archive-card"><span class="tile-index">06</span><strong>Instruments</strong><small>What I like to play</small><span class="tile-open">Explore collection ↗</span></article>
+    <article class="corner-archive-card"><span class="tile-index">01</span><strong>Artist</strong><small>People &amp; creative voices</small><span class="tile-open">COLLECTION / 01</span></article>
+    <article class="corner-archive-card"><span class="tile-index">02</span><strong>Apps</strong><small>Tools worth keeping around</small><span class="tile-open">COLLECTION / 02</span></article>
+    <article class="corner-archive-card"><span class="tile-index">03</span><strong>Projects</strong><small>Things I've made</small><span class="tile-open">COLLECTION / 03</span></article>
+    <article class="corner-archive-card"><span class="tile-index">04</span><strong>Books &amp; Manga</strong><small>Stories worth staying in</small><span class="tile-open">COLLECTION / 04</span></article>
+    <article class="corner-archive-card"><span class="tile-index">05</span><strong>Games</strong><small>Worlds I love to explore</small><span class="tile-open">COLLECTION / 05</span></article>
+    <article class="corner-archive-card"><span class="tile-index">06</span><strong>Instruments</strong><small>What I like to play</small><span class="tile-open">COLLECTION / 06</span></article>
    </div>
    <div class="corner-empty" id="corner-empty">This is the start of this member's archive. Their own collections and entries can be added here.</div>
   </section>
@@ -175,11 +176,13 @@ function openCorner(){
  document.getElementById("after-enter").classList.remove("visible");
  cornerView.classList.remove("visible");
  document.getElementById("corner-title").textContent=member.name;
+ document.getElementById("corner-portrait").src=member.image;
+ document.getElementById("corner-portrait").alt=member.alt;
  document.getElementById("corner-who-name").textContent=member.name;
  document.getElementById("corner-footer-name").textContent=member.name;
  document.getElementById("corner-top-meta").textContent="VELORA / "+member.name;
  document.getElementById("corner-bio").textContent=member.bio||"A little introduction coming soon.";
- document.getElementById("corner-tagline").textContent="A personal space for the things that make "+member.name+" "+(member.name==="KAIRO"?"me, me.":"who they are.");
+ document.getElementById("corner-tagline").textContent="Scroll down and get to know "+member.name+".";
  document.getElementById("corner-empty").textContent=member.name+"'s personal archive is ready for their own collections and entries.";
  void cornerView.offsetWidth;
  cornerView.classList.add("visible");
