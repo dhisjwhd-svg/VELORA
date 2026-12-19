@@ -31,13 +31,13 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .back-button:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 .back-button:hover svg{transform:translateX(-3px)}
 .back-button:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
-.after-copy{display:flex;flex-direction:column;align-items:flex-start;gap:13px;max-width:430px;opacity:0;animation:afterCopyIn .8s .22s var(--ease) both}.after-name{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(76px,11vw,150px);font-weight:400;line-height:.88;letter-spacing:.015em;color:#171717}.after-bio{margin:0;font:400 13px/1.7 Manrope,Arial,sans-serif;letter-spacing:.015em;color:#777;max-width:290px}.after-art{width:min(43vw,540px);padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink),18px 18px 0 rgba(23,23,23,.12);transform:rotate(-3.2deg);position:relative;overflow:hidden;opacity:0;animation:afterArtIn .85s .12s var(--ease) both}
+.after-copy{display:flex;flex-direction:column;align-items:flex-start;gap:13px;max-width:430px;opacity:1;animation:afterCopyIn .8s .22s var(--ease) both}.after-name{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(76px,11vw,150px);font-weight:400;line-height:.88;letter-spacing:.015em;color:#171717}.after-bio{margin:0;font:400 13px/1.7 Manrope,Arial,sans-serif;letter-spacing:.015em;color:#777;max-width:290px}.after-art{width:min(43vw,540px);padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink),18px 18px 0 rgba(23,23,23,.12);transform:rotate(-3.2deg);position:relative;overflow:hidden;opacity:0;animation:afterArtIn .85s .12s var(--ease) both}
 .after-art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .after-art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
 @keyframes afterReveal{from{opacity:0}to{opacity:1}}\n@keyframes afterCopyIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes afterArtIn{from{opacity:0;transform:translateY(22px) rotate(-8deg) scale(.94)}to{opacity:1;transform:translateY(0) rotate(-3.2deg) scale(1)}}
 @media(max-width:760px){#after-enter{padding:82px 26px 48px;justify-content:center;flex-direction:column;gap:34px}.back-button{top:22px;right:26px}.after-art{width:min(100%,430px)}.after-art img{max-height:56vh}.after-copy{align-items:center;text-align:center;order:2}.after-name{font-size:clamp(66px,17vw,104px)}.after-bio{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.after-art,#after-enter.visible{animation:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.after-art,.after-copy,#after-enter.visible{animation:none;opacity:1}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes appear{from{opacity:0;transform:scale(.92) rotate(-7deg) translateY(16px)}to{opacity:1;transform:scale(1) rotate(-3.2deg)}}
 @media(max-width:760px){#intro{grid-template-columns:1fr;align-content:center;gap:38px;padding:34px 26px}h1{font-size:clamp(76px,19vw,132px)}.art{width:min(100%,430px);justify-self:center}.art img{max-height:56vh}}
@@ -81,7 +81,6 @@ document.getElementById("enter").addEventListener("click",()=>{
 document.getElementById("back").addEventListener("click",()=>{
   const after=document.getElementById("after-enter");
   after.classList.remove("visible");
-  after.style.display="none";
   intro.style.display="grid";
   intro.style.opacity="0";
   intro.style.transform="translateY(10px) scale(.99)";
