@@ -47,9 +47,9 @@ VELORA/
 ├── .github/
 │   └── workflows/
 │       └── pages.yml       # GitHub Pages workflow
-├── Assets/
-│   ├── *.jpg               # Profile and visual assets
-│   └── README.md           # Asset directory notes
+├── asset/
+│   └── photos/
+│       └── *.jpg           # Profile and visual photos
 ├── index.html              # Main VELORA experience
 ├── moon-corner.html        # Moon Corner experience
 └── README.md               # Project overview
@@ -61,7 +61,7 @@ No build step is required for the current static site.
 
 1. Clone this repository.
 2. Open `index.html` in a browser, or serve the folder with a local static server.
-3. Keep the `Assets/` directory beside the HTML files so image paths continue to resolve.
+3. Keep the `asset/photos/` directory in the repository so image paths continue to resolve.
 
 ## Deployment
 
