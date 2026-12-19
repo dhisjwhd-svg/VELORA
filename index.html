@@ -977,6 +977,8 @@ body{overflow-x:clip}
     const isMoon = Boolean(member.archive);
     archiveCount.textContent = isMoon ? "06" : "05";
     archiveSubtitle.textContent = isMoon ? "Six parts of my world, collected in one place." : "Five parts of my world, collected in one place.";
+    const archiveTopline = document.querySelector(".member-archive-topline .corner-kicker");
+    if (archiveTopline) archiveTopline.textContent = isMoon ? "THE PERSONAL INDEX / 001–006" : "THE PERSONAL INDEX / 001–005";
     let projects = archiveGrid.querySelector("[data-archive-projects]");
     if (isMoon && !projects) {
       projects = document.createElement("article");
@@ -988,7 +990,9 @@ body{overflow-x:clip}
       projects.remove();
     }
     const categories = {"Artist":"Artist","Apps":"Apps","Books & Manga":"Books & Manga","Games":"Games","Instruments":"Instruments","Projects":"Projects"};
-    archiveGrid.querySelectorAll(".corner-archive-card").forEach((card) => {
+    archiveGrid.querySelectorAll(".corner-archive-card").forEach((card, index) => {
+      const number = card.querySelector(".tile-index");
+      if (isMoon && number) number.textContent = String(index + 1).padStart(2, "0");
       const label = card.querySelector("strong")?.textContent?.trim();
       const category = categories[label];
       if (isMoon && category) {
