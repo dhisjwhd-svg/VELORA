@@ -26,7 +26,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .art{width:100%;max-width:540px;justify-self:end;padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink);transform-origin:center;position:relative;overflow:hidden;opacity:0;animation:appear 1.2s .15s var(--ease) both}
 .art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
-#projects{display:none;min-height:100vh;padding:26px clamp(22px,6vw,86px) 54px;opacity:0;transform:translateY(14px)}
+#projects{display:none;min-height:100vh;padding:26px clamp(22px,6vw,86px) 54px;background:#fff;color:#171717;opacity:0;transform:translateY(14px)}
 #projects.visible{display:block;animation:pageIn .75s var(--ease) forwards}
 .sitebar{width:min(1440px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px 0 22px;border-bottom:1px solid var(--line)}
 .wordmark{font-size:17px;font-weight:800;letter-spacing:-.09em}
@@ -48,8 +48,8 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .project-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:0;height:100%;border:1px solid var(--line);background:#fff;padding:0;text-align:left;color:inherit;cursor:pointer;overflow:hidden;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s}
 .project-card:hover{transform:translateY(-5px);border-color:#c9c9c1;box-shadow:0 18px 45px #00000008}
 .project-card.featured{grid-row:span 2;min-height:0}
-.card-art{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-height:0;overflow:hidden;background:#f3f3f0}
-.featured .card-art{min-height:0}
+.card-art{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-height:0;overflow:hidden;background:#fff!important}
+.featured .card-art{min-height:0;background:#fff!important}
 .card-art svg{width:100%;height:100%;position:absolute;inset:0}
 .card-top{position:absolute;z-index:2;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px}
 .tag{font:500 8px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6d6d66}
@@ -119,7 +119,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
         <div class="card-art">
           <div class="card-top"><span class="tag">INTERACTIVE / PLAY</span><span class="card-number">01 — 03</span></div>
           <svg viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-            <defs><linearGradient id="orbA" x1="180" y1="80" x2="700" y2="560"><stop stop-color="#fff"/><stop offset=".48" stop-color="#c9c9c2"/><stop offset="1" stop-color="#77776f"/></linearGradient><radialGradient id="orbB"><stop stop-color="#fff"/><stop offset="1" stop-color="#b7b7af"/></radialGradient></defs>
+            <defs><linearGradient id="orbA" x1="180" y1="80" x2="700" y2="560"><stop stop-color="#fff"/><stop offset=".48" stop-color="#fff"/><stop offset="1" stop-color="#fff"/></linearGradient><radialGradient id="orbB"><stop stop-color="#fff"/><stop offset="1" stop-color="#fff"/></radialGradient></defs>
             <circle cx="470" cy="310" r="220" fill="url(#orbA)" opacity=".8"/>
             <circle cx="470" cy="310" r="160" stroke="#171717" stroke-opacity=".28"/>
             <circle cx="470" cy="310" r="112" stroke="#171717" stroke-opacity=".22" stroke-dasharray="3 9"/>
@@ -138,7 +138,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
           <svg viewBox="0 0 600 390" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
             <rect x="112" y="66" width="376" height="252" rx="3" fill="#fff" stroke="#171717" stroke-opacity=".28"/>
             <path d="M112 103h376" stroke="#171717" stroke-opacity=".2"/><circle cx="132" cy="84" r="4" fill="#b5b5ad"/><circle cx="148" cy="84" r="4" fill="#b5b5ad"/><circle cx="164" cy="84" r="4" fill="#b5b5ad"/>
-            <rect x="142" y="128" width="144" height="155" fill="#e8e8e3"/><path d="M164 254 208 170l40 62 20-27 18 49" stroke="#77776f" stroke-width="2"/>
+            <rect x="142" y="128" width="144" height="155" fill="#fff"/><path d="M164 254 208 170l40 62 20-27 18 49" stroke="#77776f" stroke-width="2"/>
             <rect x="308" y="132" width="148" height="10" fill="#171717"/><rect x="308" y="154" width="112" height="5" fill="#c5c5bd"/><rect x="308" y="169" width="132" height="5" fill="#d5d5cf"/><rect x="308" y="202" width="148" height="38" fill="#171717"/><rect x="308" y="253" width="92" height="5" fill="#c5c5bd"/>
             <path d="M82 335h436" stroke="#171717" stroke-opacity=".15"/>
           </svg>
@@ -151,7 +151,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
           <svg viewBox="0 0 600 390" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
             <path d="M300 42 484 148v94L300 348 116 242v-94L300 42Z" stroke="#171717" stroke-opacity=".25"/>
             <path d="M300 42v306M116 148l184 106 184-106M116 242l184-106 184 106" stroke="#171717" stroke-opacity=".22"/>
-            <path d="m300 90 136 78v70l-136 78-136-78v-70L300 90Z" fill="#deded8" stroke="#171717" stroke-opacity=".35"/>
+            <path d="m300 90 136 78v70l-136 78-136-78v-70L300 90Z" fill="#fff" stroke="#171717" stroke-opacity=".35"/>
             <path d="m300 90 0 148m136 0-136-78-136 78m272-70L300 246l-136-78" stroke="#77776f" stroke-width="1.5"/>
             <circle cx="300" cy="42" r="5" fill="#171717"/><circle cx="484" cy="148" r="5" fill="#77776f"/><circle cx="116" cy="242" r="5" fill="#171717"/>
           </svg>
