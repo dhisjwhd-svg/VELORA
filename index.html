@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
+<meta name="description" content="VELORA — a place for projects, experiments, and things worth exploring.">
 <title>VELORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#171717;--ease:cubic-bezier(.2,.75,.25,1)}
+:root{--ink:#171717;--muted:#85857e;--line:#e7e7e2;--paper:#fff;--soft:#f6f6f3;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#fff}
 body{min-height:100vh;color:var(--ink);font-family:Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit}
 #intro{min-height:100vh;width:min(1440px,100%);margin:auto;padding:clamp(28px,6vw,88px);display:grid;grid-template-columns:1fr minmax(280px,43%);align-items:center;gap:clamp(36px,7vw,110px);transition:opacity .55s var(--ease),transform .7s var(--ease)}
 .hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(34px,5vw,64px);min-width:0}
 h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.105em;line-height:.82;opacity:0;animation:rise .8s .13s var(--ease) both}
@@ -20,14 +22,63 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .enter svg{width:17px;height:17px;transition:transform .25s ease}
 .enter:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
 .enter:hover svg{transform:translateX(4px)}
-.enter:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
+.enter:focus-visible,.back:focus-visible,.filter:focus-visible,.project-card:focus-visible{outline:2px solid var(--ink);outline-offset:5px}
 .art{width:100%;max-width:540px;justify-self:end;padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:12px 12px 0 var(--ink);transform-origin:center;position:relative;overflow:hidden;opacity:0;animation:appear 1.2s .15s var(--ease) both}
 .art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
+#projects{display:none;min-height:100vh;padding:26px clamp(22px,6vw,86px) 54px;opacity:0;transform:translateY(14px)}
+#projects.visible{display:block;animation:pageIn .75s var(--ease) forwards}
+.sitebar{width:min(1440px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px 0 22px;border-bottom:1px solid var(--line)}
+.wordmark{font-size:17px;font-weight:800;letter-spacing:-.09em}
+.site-meta,.mono{font:500 9px/1.5 "DM Mono",monospace;letter-spacing:.17em;text-transform:uppercase;color:#8a8a83}
+.back{border:0;background:none;color:#777;cursor:pointer;font:500 9px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;padding:10px 0;transition:color .2s}
+.back:hover{color:#111}
+.project-wrap{width:min(1440px,100%);margin:0 auto}
+.section-intro{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding:clamp(48px,8vw,108px) 0 38px}
+.kicker{margin:0 0 16px;font:500 9px "DM Mono",monospace;letter-spacing:.2em;text-transform:uppercase;color:#96968f}
+.section-title{margin:0;font-size:clamp(56px,10vw,132px);line-height:.82;letter-spacing:-.105em;font-weight:600}
+.section-note{max-width:230px;margin:0 0 4px;color:#77776f;font-size:12px;line-height:1.8}
+.rule{height:1px;background:var(--line);width:100%}
+.project-tools{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0 24px}
+.filters{display:flex;gap:7px;flex-wrap:wrap}
+.filter{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:2px;color:#77776f;font:500 9px "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.filter:hover,.filter.active{background:#171717;border-color:#171717;color:#fff}
+.count{white-space:nowrap}
+.project-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:18px;align-items:stretch}
+.project-card{position:relative;display:flex;flex-direction:column;min-width:0;min-height:330px;border:1px solid var(--line);background:#fff;padding:0;text-align:left;color:inherit;cursor:pointer;overflow:hidden;transition:transform .35s var(--ease),border-color .3s,box-shadow .3s}
+.project-card:hover{transform:translateY(-5px);border-color:#c9c9c1;box-shadow:0 18px 45px #00000008}
+.project-card.featured{grid-row:span 2;min-height:680px}
+.card-art{position:relative;display:flex;align-items:center;justify-content:center;flex:1;min-height:220px;overflow:hidden;background:#f3f3f0}
+.featured .card-art{min-height:470px}
+.card-art svg{width:100%;height:100%;position:absolute;inset:0}
+.card-top{position:absolute;z-index:2;top:18px;left:18px;right:18px;display:flex;justify-content:space-between;gap:12px}
+.tag{font:500 8px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#6d6d66}
+.card-number{font:500 9px "DM Mono",monospace;color:#8c8c84}
+.card-copy{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:19px 20px 21px;background:#fff}
+.card-type{display:block;margin-bottom:9px;color:#999990;font:500 8px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase}
+.card-title{margin:0;font-size:clamp(19px,2.4vw,29px);font-weight:600;letter-spacing:-.065em;line-height:1.05}
+.card-desc{margin:8px 0 0;color:#85857e;font-size:11px;line-height:1.6}
+.card-arrow{flex:0 0 34px;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:all .25s}
+.card-arrow svg{width:14px;height:14px}
+.project-card:hover .card-arrow{background:#171717;border-color:#171717;color:#fff;transform:rotate(45deg)}
+.empty-state{display:none;padding:70px 20px;text-align:center;color:#888;font:500 10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase}
+.project-footer{display:flex;justify-content:space-between;gap:15px;margin-top:54px;padding-top:16px;border-top:1px solid var(--line);color:#a0a098;font:400 8px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+#detail{position:fixed;inset:0;z-index:10;display:none;place-items:center;padding:22px;background:#11111145;backdrop-filter:blur(8px)}
+#detail.open{display:grid;animation:fade .2s ease}
+.detail-panel{width:min(520px,100%);background:#fff;padding:clamp(25px,5vw,42px);box-shadow:0 30px 100px #0002;animation:panelIn .35s var(--ease)}
+.detail-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px}
+.close{border:1px solid var(--line);background:#fff;width:34px;height:34px;cursor:pointer;font-size:18px}
+.detail-index{margin:0 0 14px;color:#999;font:500 9px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
+.detail-title{margin:0;font-size:clamp(34px,8vw,54px);letter-spacing:-.08em;line-height:.95}
+.detail-text{margin:18px 0 0;color:#777;font-size:13px;line-height:1.8}
+.detail-status{display:inline-block;margin-top:28px;padding:9px 11px;background:#f3f3f0;color:#777;font:500 8px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes appear{from{opacity:0;transform:scale(.92) rotate(1deg)}to{opacity:1;transform:scale(1) rotate(-2.2deg)}}
-@media(max-width:760px){#intro{grid-template-columns:1fr;align-content:center;gap:38px;padding:34px 26px}h1{font-size:clamp(76px,19vw,132px)}.art{width:min(100%,430px);justify-self:center}.art img{max-height:56vh}}
-@media(prefers-reduced-motion:reduce){h1,.art,.enter{opacity:1;animation:none;transform:none}*{transition:none!important}}
+@keyframes pageIn{to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes panelIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:760px){#intro{grid-template-columns:1fr;align-content:center;gap:38px;padding:34px 26px}h1{font-size:clamp(76px,19vw,132px)}.art{width:min(100%,430px);justify-self:center}.art img{max-height:56vh}.section-intro{grid-template-columns:1fr;gap:18px}.section-note{max-width:390px}.project-grid{grid-template-columns:1fr}.project-card.featured{grid-row:auto;min-height:470px}.featured .card-art{min-height:330px}.project-card{min-height:360px}.project-tools{align-items:flex-start;flex-direction:column}.project-footer{margin-top:34px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}h1,.art,.enter{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -40,18 +91,117 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   </div>
   <div class="art"><img src="Assets/waguri.jpg" alt=""></div>
 </main>
+
+<section id="projects" aria-label="Projects">
+  <header class="sitebar">
+    <div class="wordmark">VELORA<span style="font-weight:400">.</span></div>
+    <div class="site-meta">A space for things in progress</div>
+    <button class="back" id="back" type="button">← INTRO</button>
+  </header>
+  <div class="project-wrap">
+    <div class="section-intro">
+      <div><p class="kicker">01 / THE COLLECTION</p><h2 class="section-title">Projects<span style="color:#aaa">.</span></h2></div>
+      <p class="section-note">A changing collection of experiments, digital spaces, and ideas brought to life.</p>
+    </div>
+    <div class="rule"></div>
+    <div class="project-tools">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button class="filter active" data-filter="all" type="button">All projects</button>
+        <button class="filter" data-filter="interactive" type="button">Interactive</button>
+        <button class="filter" data-filter="web" type="button">Web</button>
+        <button class="filter" data-filter="experiments" type="button">Experiments</button>
+      </div>
+      <span class="count mono" id="count">03 ENTRIES</span>
+    </div>
+    <div class="project-grid" id="projectGrid">
+      <button class="project-card featured" data-kind="interactive" data-title="Interactive worlds" data-index="01" data-description="A home for playful web experiences, small games, interactive stories, and digital spaces that invite you to explore." type="button">
+        <div class="card-art">
+          <div class="card-top"><span class="tag">INTERACTIVE / PLAY</span><span class="card-number">01 — 03</span></div>
+          <svg viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <defs><linearGradient id="orbA" x1="180" y1="80" x2="700" y2="560"><stop stop-color="#fff"/><stop offset=".48" stop-color="#c9c9c2"/><stop offset="1" stop-color="#77776f"/></linearGradient><radialGradient id="orbB"><stop stop-color="#fff"/><stop offset="1" stop-color="#b7b7af"/></radialGradient></defs>
+            <circle cx="470" cy="310" r="220" fill="url(#orbA)" opacity=".8"/>
+            <circle cx="470" cy="310" r="160" stroke="#171717" stroke-opacity=".28"/>
+            <circle cx="470" cy="310" r="112" stroke="#171717" stroke-opacity=".22" stroke-dasharray="3 9"/>
+            <ellipse cx="470" cy="310" rx="330" ry="105" stroke="#171717" stroke-opacity=".3" transform="rotate(-24 470 310)"/>
+            <ellipse cx="470" cy="310" rx="285" ry="78" stroke="#171717" stroke-opacity=".18" transform="rotate(28 470 310)"/>
+            <circle cx="470" cy="310" r="48" fill="url(#orbB)"/><circle cx="470" cy="310" r="9" fill="#171717"/>
+            <circle cx="202" cy="222" r="7" fill="#171717"/><circle cx="736" cy="388" r="5" fill="#77776f"/>
+            <path d="M90 520 810 100M120 120l650 390" stroke="#171717" stroke-opacity=".07"/>
+          </svg>
+        </div>
+        <div class="card-copy"><div><span class="card-type">A playground for the curious</span><h3 class="card-title">Interactive worlds</h3><p class="card-desc">Little experiences with a lot to discover.</p></div><span class="card-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+      </button>
+      <button class="project-card" data-kind="web" data-title="Web creations" data-index="02" data-description="Websites, interfaces, and digital concepts — from early sketches to finished experiences." type="button">
+        <div class="card-art" style="background:#efefec">
+          <div class="card-top"><span class="tag">WEB / DESIGN</span><span class="card-number">02 — 03</span></div>
+          <svg viewBox="0 0 600 390" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <rect x="112" y="66" width="376" height="252" rx="3" fill="#fff" stroke="#171717" stroke-opacity=".28"/>
+            <path d="M112 103h376" stroke="#171717" stroke-opacity=".2"/><circle cx="132" cy="84" r="4" fill="#b5b5ad"/><circle cx="148" cy="84" r="4" fill="#b5b5ad"/><circle cx="164" cy="84" r="4" fill="#b5b5ad"/>
+            <rect x="142" y="128" width="144" height="155" fill="#e8e8e3"/><path d="M164 254 208 170l40 62 20-27 18 49" stroke="#77776f" stroke-width="2"/>
+            <rect x="308" y="132" width="148" height="10" fill="#171717"/><rect x="308" y="154" width="112" height="5" fill="#c5c5bd"/><rect x="308" y="169" width="132" height="5" fill="#d5d5cf"/><rect x="308" y="202" width="148" height="38" fill="#171717"/><rect x="308" y="253" width="92" height="5" fill="#c5c5bd"/>
+            <path d="M82 335h436" stroke="#171717" stroke-opacity=".15"/>
+          </svg>
+        </div>
+        <div class="card-copy"><div><span class="card-type">Interfaces & digital spaces</span><h3 class="card-title">Web creations</h3><p class="card-desc">Ideas shaped into places on the internet.</p></div><span class="card-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+      </button>
+      <button class="project-card" data-kind="experiments" data-title="Experiments" data-index="03" data-description="Unfinished thoughts, visual tests, prototypes, and unexpected ideas worth exploring." type="button">
+        <div class="card-art" style="background:#f5f5f2">
+          <div class="card-top"><span class="tag">STUDIES / TESTS</span><span class="card-number">03 — 03</span></div>
+          <svg viewBox="0 0 600 390" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+            <path d="M300 42 484 148v94L300 348 116 242v-94L300 42Z" stroke="#171717" stroke-opacity=".25"/>
+            <path d="M300 42v306M116 148l184 106 184-106M116 242l184-106 184 106" stroke="#171717" stroke-opacity=".22"/>
+            <path d="m300 90 136 78v70l-136 78-136-78v-70L300 90Z" fill="#deded8" stroke="#171717" stroke-opacity=".35"/>
+            <path d="m300 90 0 148m136 0-136-78-136 78m272-70L300 246l-136-78" stroke="#77776f" stroke-width="1.5"/>
+            <circle cx="300" cy="42" r="5" fill="#171717"/><circle cx="484" cy="148" r="5" fill="#77776f"/><circle cx="116" cy="242" r="5" fill="#171717"/>
+          </svg>
+        </div>
+        <div class="card-copy"><div><span class="card-type">Prototypes & visual studies</span><h3 class="card-title">Experiments</h3><p class="card-desc">The in-between stage where ideas take shape.</p></div><span class="card-arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+      </button>
+    </div>
+    <div class="empty-state" id="empty">No projects in this category yet.</div>
+    <footer class="project-footer"><span>VELORA — PROJECT INDEX</span><span>MADE TO BE EXPLORED</span><span>© 2026</span></footer>
+  </div>
+</section>
+
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="detail-panel">
+    <div class="detail-head"><span class="mono">PROJECT NOTES / <span id="detailIndex">01</span></span><button class="close" id="closeDetail" type="button" aria-label="Close">×</button></div>
+    <p class="detail-index">VELORA COLLECTION</p><h2 class="detail-title" id="detailTitle">Interactive worlds</h2><p class="detail-text" id="detailText"></p><span class="detail-status">COLLECTION IN DEVELOPMENT</span>
+  </div>
+</div>
 <script>
 const intro=document.getElementById("intro");
-document.getElementById("enter").addEventListener("click",()=>{
-  intro.style.opacity="0";
-  intro.style.transform="translateY(-10px) scale(.99)";
-  intro.style.pointerEvents="none";
-  setTimeout(()=>{
-    intro.remove();
-    document.body.style.background="#fff";
-    document.documentElement.style.background="#fff";
-  },550);
+const projects=document.getElementById("projects");
+const enter=document.getElementById("enter");
+const back=document.getElementById("back");
+enter.addEventListener("click",()=>{
+  intro.style.opacity="0";intro.style.transform="translateY(-10px) scale(.99)";intro.style.pointerEvents="none";
+  window.setTimeout(()=>{intro.hidden=true;projects.classList.add("visible");window.scrollTo({top:0,behavior:"instant"});},430);
 });
+back.addEventListener("click",()=>{
+  projects.classList.remove("visible");projects.style.display="none";intro.hidden=false;intro.style.opacity="";intro.style.transform="";intro.style.pointerEvents="";
+  void intro.offsetWidth;window.scrollTo({top:0,behavior:"instant"});
+});
+const filters=[...document.querySelectorAll(".filter")];
+const cards=[...document.querySelectorAll(".project-card")];
+const count=document.getElementById("count"),empty=document.getElementById("empty");
+filters.forEach(btn=>btn.addEventListener("click",()=>{
+  filters.forEach(item=>item.classList.toggle("active",item===btn));
+  const kind=btn.dataset.filter;let shown=0;
+  cards.forEach(card=>{const visible=kind==="all"||card.dataset.kind===kind;card.hidden=!visible;if(visible)shown++;});
+  count.textContent=String(shown).padStart(2,"0")+" ENTRIES";empty.style.display=shown?"none":"block";
+}));
+const detail=document.getElementById("detail");
+cards.forEach(card=>card.addEventListener("click",()=>{
+  document.getElementById("detailTitle").textContent=card.dataset.title;
+  document.getElementById("detailIndex").textContent=card.dataset.index;
+  document.getElementById("detailText").textContent=card.dataset.description;
+  detail.classList.add("open");document.getElementById("closeDetail").focus();
+}));
+function closeDetail(){detail.classList.remove("open");}
+document.getElementById("closeDetail").addEventListener("click",closeDetail);
+detail.addEventListener("click",e=>{if(e.target===detail)closeDetail();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail();});
 </script>
 </body>
 </html>
