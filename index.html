@@ -7,15 +7,53 @@
 <title>Welcome!</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light;--ink:#111;--line:#dcdcdc}
 *{box-sizing:border-box}
 html,body{width:100%;min-height:100%;margin:0}
-body{min-height:100vh;display:grid;place-items:center;background:#fff;color:#111;font-family:'Manrope',Arial,sans-serif}
-h1{margin:0;font-size:clamp(3.5rem,11vw,9rem);font-weight:800;letter-spacing:-.075em;line-height:1}
+body{min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#fff;color:var(--ink);font-family:'Manrope',Arial,sans-serif}
+main{width:min(1100px,88vw);padding:7vh 0 9vh;text-align:center}
+h1{margin:0;font-size:clamp(4rem,12vw,10rem);font-weight:800;letter-spacing:-.085em;line-height:.95;opacity:0;transform:translateY(24px);animation:titleIn .9s cubic-bezier(.2,.75,.25,1) .12s forwards}
+.rule{height:2px;width:min(520px,68vw);margin:clamp(28px,5vw,58px) auto 0;background:var(--ink);transform:scaleX(0);transform-origin:center;animation:ruleIn .85s cubic-bezier(.7,0,.2,1) .72s forwards}
+.tower{height:clamp(115px,19vw,205px);display:flex;align-items:flex-end;justify-content:center;gap:clamp(5px,1vw,12px);margin:clamp(25px,4vw,42px) auto 0}
+.stack{display:flex;flex-direction:column-reverse;gap:clamp(5px,.8vw,9px);align-items:center}
+.block{width:clamp(22px,4.1vw,48px);aspect-ratio:1;background:#111;opacity:0;transform:translateY(35px) scale(.82);animation:blockRise .65s cubic-bezier(.2,.8,.2,1) forwards}
+.stack:nth-child(1) .block{background:#111}
+.stack:nth-child(2) .block{background:#292929}
+.stack:nth-child(3) .block{background:#444}
+.stack:nth-child(4) .block{background:#111}
+.stack:nth-child(5) .block{background:#333}
+.stack:nth-child(6) .block{background:#555}
+.stack:nth-child(7) .block{background:#111}
+.block:nth-child(1){animation-delay:1.05s}
+.block:nth-child(2){animation-delay:1.14s}
+.block:nth-child(3){animation-delay:1.23s}
+.stack:nth-child(2) .block{animation-delay:1.16s}
+.stack:nth-child(3) .block{animation-delay:1.27s}
+.stack:nth-child(4) .block{animation-delay:1.38s}
+.stack:nth-child(5) .block{animation-delay:1.22s}
+.stack:nth-child(6) .block{animation-delay:1.32s}
+.stack:nth-child(7) .block{animation-delay:1.12s}
+@keyframes titleIn{to{opacity:1;transform:translateY(0)}}
+@keyframes ruleIn{to{transform:scaleX(1)}}
+@keyframes blockRise{to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important;transform:none!important;opacity:1!important}}
 </style>
 </head>
 <body>
-<h1>Welcome!</h1>
+<main aria-label="Welcome">
+  <h1>Welcome!</h1>
+  <div class="rule" aria-hidden="true"></div>
+  <div class="tower" aria-hidden="true">
+    <div class="stack"><i class="block"></i><i class="block"></i></div>
+    <div class="stack"><i class="block"></i><i class="block"></i><i class="block"></i></div>
+    <div class="stack"><i class="block"></i><i class="block"></i><i class="block"></i><i class="block"></i></div>
+    <div class="stack"><i class="block"></i><i class="block"></i><i class="block"></i><i class="block"></i><i class="block"></i></div>
+    <div class="stack"><i class="block"></i><i class="block"></i><i class="block"></i><i class="block"></i></div>
+    <div class="stack"><i class="block"></i><i class="block"></i><i class="block"></i></div>
+    <div class="stack"><i class="block"></i><i class="block"></i></div>
+  </div>
+</main>
 </body>
 </html>
