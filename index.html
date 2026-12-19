@@ -28,6 +28,29 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
 #projects{display:none;min-height:100vh;padding:26px clamp(22px,6vw,86px) 54px;background:#fff;color:#171717;opacity:0;transform:translateY(14px)}
 #projects.visible{display:block;animation:pageIn .75s var(--ease) forwards}
+
+/* Pure-white second-page surfaces: override every inline and component background. */
+#projects,
+#projects .sitebar,
+#projects .project-wrap,
+#projects .section-intro,
+#projects .project-tools,
+#projects .project-grid,
+#projects .project-card,
+#projects .card-art,
+#projects .card-copy,
+#projects .card-art[style],
+#projects .empty-state,
+#projects .project-footer{background-color:#fff!important;background-image:none!important}
+#projects .card-art{background:#fff!important}
+#projects .card-art[style*="background"]{background:#fff!important}
+#projects .card-copy{background:#fff!important}
+#projects .project-card{background:#fff!important}
+#projects .filter{background-color:#fff}
+#projects .filter.active,#projects .filter:hover{background-color:#171717}
+#projects .card-arrow{background-color:#fff}
+#projects .project-card:hover .card-arrow{background-color:#171717}
+
 .sitebar{width:min(1440px,100%);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:8px 0 22px;border-bottom:1px solid var(--line)}
 .wordmark{font-size:17px;font-weight:800;letter-spacing:-.09em}
 .site-meta,.mono{font:500 9px/1.5 "DM Mono",monospace;letter-spacing:.17em;text-transform:uppercase;color:#8a8a83}
@@ -71,7 +94,7 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .detail-index{margin:0 0 14px;color:#999;font:500 9px "DM Mono",monospace;letter-spacing:.18em;text-transform:uppercase}
 .detail-title{margin:0;font-size:clamp(34px,8vw,54px);letter-spacing:-.08em;line-height:.95}
 .detail-text{margin:18px 0 0;color:#777;font-size:13px;line-height:1.8}
-.detail-status{display:inline-block;margin-top:28px;padding:9px 11px;background:#f3f3f0;color:#777;font:500 8px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
+.detail-status{display:inline-block;margin-top:28px;padding:9px 11px;background:#fff;color:#777;font:500 8px "DM Mono",monospace;letter-spacing:.14em;text-transform:uppercase}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes appear{from{opacity:0;transform:scale(.92) rotate(1deg)}to{opacity:1;transform:scale(1) rotate(-2.2deg)}}
 @keyframes pageIn{to{opacity:1;transform:none}}
