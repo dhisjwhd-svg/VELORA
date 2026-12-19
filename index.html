@@ -35,6 +35,17 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 .after-copy{display:flex;flex-direction:column;align-items:flex-start;gap:13px;max-width:430px;opacity:1;animation:afterCopyIn .8s .22s var(--ease) both}.after-name{margin:0;font-family:Anton,Impact,sans-serif;font-size:clamp(76px,11vw,150px);font-weight:400;line-height:.88;letter-spacing:.015em;color:#171717}.after-bio{margin:0;font:400 13px/1.7 Manrope,Arial,sans-serif;letter-spacing:.015em;color:#777;max-width:290px}.after-art{width:min(43vw,540px);padding:13px;background:#fff;border:3px solid var(--ink);box-shadow:14px 14px 0 var(--ink),18px 18px 0 rgba(23,23,23,.12);transform:rotate(-3.2deg);position:relative;overflow:hidden;opacity:0;animation:afterArtIn .85s .12s var(--ease) both}
 .after-art:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background-image:radial-gradient(#111 .7px,transparent .9px);background-size:5px 5px;mix-blend-mode:multiply}
 .after-art img{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;object-position:center}
+.member-nav{display:flex;align-items:center;gap:17px;margin-top:26px}
+.member-arrow{appearance:none;width:42px;height:42px;display:grid;place-items:center;border:1px solid #222;background:#fff;color:#171717;cursor:pointer;transition:background .2s ease,color .2s ease,transform .2s ease}
+.member-arrow svg{width:18px;height:18px}
+.member-arrow:hover{background:#171717;color:#fff;transform:translateY(-2px)}
+.member-arrow:focus-visible{outline:2px solid #171717;outline-offset:4px}
+.member-count{font:600 10px/1 Manrope,Arial,sans-serif;letter-spacing:.16em;color:#777;font-variant-numeric:tabular-nums}
+.member-count i{font-style:normal;color:#bbb;margin:0 4px}
+#member-copy.switching{animation:memberSwitch .28s var(--ease) both}
+#member-image.switching{animation:memberImageSwitch .32s var(--ease) both}
+@keyframes memberSwitch{from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes memberImageSwitch{from{opacity:.35;transform:translateY(8px) rotate(-1deg)}to{opacity:1;transform:translateY(0) rotate(-3.2deg)}}
 @keyframes afterReveal{from{opacity:0}to{opacity:1}}
 @keyframes afterCopyIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes afterArtIn{from{opacity:0;transform:translateY(22px) rotate(-8deg) scale(.94)}to{opacity:1;transform:translateY(0) rotate(-3.2deg) scale(1)}}
@@ -59,19 +70,53 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
   </div>
   <div class="art"><img src="Assets/waguri.jpg" alt=""></div>
 </main>
-<section id="after-enter" aria-label="VELORA">
+<section id="after-enter" aria-label="VELORA team members">
   <button class="back-button" id="back" type="button">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
     BACK
   </button>
-  <div class="after-art"><img src="Assets/persona3.jpg" alt="Persona 3 artwork"></div>
-  <div class="after-copy">
-    <h2 class="after-name">KAIRO</h2>
-    <p class="after-bio">somewhere between figuring it out and making it happen.</p>
+  <div class="after-art"><img id="member-image" src="Assets/persona3.jpg" alt="Kairo profile artwork"></div>
+  <div class="after-copy" id="member-copy">
+    <h2 class="after-name" id="member-name">KAIRO</h2>
+    <p class="after-bio" id="member-bio">somewhere between figuring it out and making it happen.</p>
+    <div class="member-nav" aria-label="Browse team members">
+      <button class="member-arrow" id="member-prev" type="button" aria-label="Previous teammate">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="member-count" id="member-count">01 <i>/</i> 02</span>
+      <button class="member-arrow" id="member-next" type="button" aria-label="Next teammate">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
   </div>
 </section>
 <script>
 const intro=document.getElementById("intro");
+const members=[
+  {name:"KAIRO",image:"Assets/persona3.jpg",alt:"Kairo profile artwork",bio:"somewhere between figuring it out and making it happen."},
+  {name:"SATOSHI WIZARD",image:"Assets/faec013db4fa9e8585cd24beae2c5ab7.jpg",alt:"Satoshi Wizard profile artwork",bio:""}
+];
+let activeMember=0;
+function showMember(index){
+  activeMember=(index+members.length)%members.length;
+  const member=members[activeMember];
+  const image=document.getElementById("member-image");
+  const copy=document.getElementById("member-copy");
+  image.classList.remove("switching");
+  copy.classList.remove("switching");
+  image.src=member.image;
+  image.alt=member.alt;
+  document.getElementById("member-name").textContent=member.name;
+  const bio=document.getElementById("member-bio");
+  bio.textContent=member.bio;
+  bio.hidden=!member.bio;
+  document.getElementById("member-count").innerHTML=String(activeMember+1).padStart(2,"0")+" <i>/</i> "+String(members.length).padStart(2,"0");
+  void image.offsetWidth;
+  image.classList.add("switching");
+  copy.classList.add("switching");
+}
+document.getElementById("member-prev").addEventListener("click",()=>showMember(activeMember-1));
+document.getElementById("member-next").addEventListener("click",()=>showMember(activeMember+1));
 document.getElementById("enter").addEventListener("click",()=>{
   intro.style.opacity="0";
   intro.style.transform="translateY(-10px) scale(.99)";
