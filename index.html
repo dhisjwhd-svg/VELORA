@@ -720,6 +720,38 @@ body{overflow-x:clip}
   }
 }
 
+
+/* Destination screen: a restrained pirate-adventure inspired gateway. */
+#choice-page{display:none;position:relative;min-height:100svh;width:min(1320px,100%);margin:auto;padding:clamp(76px,9vw,112px) clamp(22px,6vw,78px) 34px;background:#fff}
+#choice-page.visible{display:flex;align-items:center;animation:afterReveal .55s var(--ease) both}
+.choice-back{position:absolute;top:clamp(20px,3vw,36px);left:clamp(22px,6vw,78px);border:0;background:none;padding:10px 0;color:#777;font:500 10px/1 'DM Mono',monospace;letter-spacing:.16em;cursor:pointer;transition:color .2s}
+.choice-back:hover{color:#111}
+.choice-inner{width:100%;max-width:1080px;margin:0 auto}
+.choice-eyebrow,.choice-footer{display:flex;align-items:center;gap:12px;color:#888;font:500 9px/1.4 'DM Mono',monospace;letter-spacing:.19em}
+.choice-rule{width:26px;height:1px;background:#aaa}
+.choice-title{margin:24px 0 12px;font:800 clamp(3.4rem,8vw,7rem)/.84 Syne,Arial,sans-serif;letter-spacing:-.09em;color:#171717}
+.choice-title em{font-style:normal;color:#8b1717}
+.choice-subtitle{margin:18px 0 clamp(28px,4vw,48px);color:#777;font:400 clamp(.9rem,1.2vw,1.05rem)/1.7 Manrope,Arial,sans-serif}
+.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.choice-card{appearance:none;position:relative;min-height:clamp(260px,31vw,350px);padding:clamp(20px,3vw,34px);border:1px solid #deded8;background:linear-gradient(145deg,#fff 0%,#faf9f5 100%);color:#171717;text-align:left;display:flex;flex-direction:column;align-items:flex-start;cursor:pointer;overflow:hidden;transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.choice-card:after{content:"";position:absolute;width:210px;height:210px;right:-92px;bottom:-120px;border:1px solid #e9e6df;border-radius:50%;box-shadow:0 0 0 18px #f2f0eb55,0 0 0 38px #f2f0eb33;pointer-events:none}
+.choice-card:hover{transform:translateY(-5px);border-color:#aaa69d;box-shadow:0 18px 42px #1717170d}
+.choice-card:focus-visible,.choice-back:focus-visible{outline:2px solid #171717;outline-offset:4px}
+.choice-card-index{font:500 9px/1 'DM Mono',monospace;letter-spacing:.15em;color:#888}
+.choice-emblem{width:74px;height:74px;display:grid;place-items:center;margin:22px 0 20px;color:#8b1717}
+.choice-emblem svg{width:100%;height:100%}
+.soon-emblem{color:#555}
+.choice-card-title{font:800 clamp(1.35rem,2.5vw,2rem)/1 Syne,Arial,sans-serif;letter-spacing:-.055em}
+.choice-card-copy{max-width:34ch;margin-top:10px;color:#777;font:400 .86rem/1.7 Manrope,Arial,sans-serif}
+.choice-card-action{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;margin-top:auto;padding-top:24px;color:#777;font:500 9px/1 'DM Mono',monospace;letter-spacing:.14em}
+.choice-card-action b{font:400 18px/1 Manrope,Arial,sans-serif;color:#171717;transition:transform .2s}
+.choice-card:hover .choice-card-action b{transform:translate(3px,-3px)}
+.choice-footer{justify-content:space-between;margin-top:clamp(32px,5vw,58px);padding-top:16px;border-top:1px solid #e9e8e2}
+#coming-soon{display:none;position:fixed;inset:0;z-index:20;background:#fff;min-height:100svh}
+#coming-soon.visible{display:block}
+@media(max-width:640px){#choice-page{padding:76px 20px 26px}.choice-title{font-size:clamp(3.2rem,14vw,5.5rem)}.choice-grid{grid-template-columns:1fr}.choice-card{min-height:250px}.choice-emblem{width:62px;height:62px;margin:17px 0}.choice-footer{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.choice-card{transition:none}.choice-page.visible{animation:none}}
+
 </style>
 </head>
 <body>
@@ -735,6 +767,38 @@ body{overflow-x:clip}
   </div>
   <div class="art"><img src="Assets/waguri.jpg" alt=""></div>
 </main>
+
+<section id="choice-page" aria-label="Choose a VELORA destination" aria-hidden="true">
+  <button class="choice-back" id="choice-back" type="button" aria-label="Back to VELORA home">← BACK</button>
+  <div class="choice-inner">
+    <div class="choice-eyebrow"><span class="choice-rule"></span> VELORA / THE GRAND LINE</div>
+    <h2 class="choice-title">CHOOSE YOUR<br><em>ADVENTURE.</em></h2>
+    <p class="choice-subtitle">Every crew has a story. Where do we sail?</p>
+    <div class="choice-grid">
+      <button class="choice-card crew-card" id="crew-choice" type="button">
+        <span class="choice-card-index">01 / THE CREW</span>
+        <span class="choice-emblem" aria-hidden="true">
+          <svg viewBox="0 0 88 88" fill="none"><path d="M44 8 70 20v24c0 17-11 29-26 37C29 73 18 61 18 44V20L44 8Z" stroke="currentColor" stroke-width="1.5"/><path d="M44 20v40M27 39h34M31 56l13-8 13 8M34 29l10-9 10 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="40" r="5" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <span class="choice-card-title">MEET OUR PIRATE CREW</span>
+        <span class="choice-card-copy">Meet the minds, personalities, and stories aboard VELORA.</span>
+        <span class="choice-card-action">BOARD THE CREW <b>↗</b></span>
+      </button>
+      <button class="choice-card soon-card" id="soon-choice" type="button">
+        <span class="choice-card-index">02 / NEXT DESTINATION</span>
+        <span class="choice-emblem soon-emblem" aria-hidden="true">
+          <svg viewBox="0 0 88 88" fill="none"><circle cx="44" cy="44" r="29" stroke="currentColor" stroke-width="1.5"/><circle cx="44" cy="44" r="19" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/><path d="m44 22 6 22-6 22-6-22 6-22Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M44 15v6m0 46v6M15 44h6m46 0h6" stroke="currentColor" stroke-width="1.5"/></svg>
+        </span>
+        <span class="choice-card-title">COMING SOON</span>
+        <span class="choice-card-copy">A new destination is being charted.</span>
+        <span class="choice-card-action">EXPLORE LATER <b>↗</b></span>
+      </button>
+    </div>
+    <div class="choice-footer"><span>SET SAIL. STAY CURIOUS.</span><span>EST. VELORA</span></div>
+  </div>
+</section>
+<section id="coming-soon" aria-label="Coming soon" aria-hidden="true"></section>
+
 <section id="after-enter" aria-label="VELORA team members" aria-hidden="true">
   <button class="back-button" id="back" type="button">
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H5m6 6-6-6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -783,6 +847,9 @@ body{overflow-x:clip}
 
   const intro = document.getElementById("intro");
   const profile = document.getElementById("after-enter");
+  const choicePage = document.getElementById("choice-page");
+  const comingSoon = document.getElementById("coming-soon");
+  const choiceBack = document.getElementById("choice-back");
   const enterButton = document.getElementById("enter");
   const backButton = document.getElementById("back");
   const profileImage = document.getElementById("member-image");
@@ -793,7 +860,7 @@ body{overflow-x:clip}
   const dvdImage = document.querySelector(".member-who-dvd");
   const whoDescription = document.getElementById("member-who-description");
   const memberSocials = document.getElementById("member-socials");
-  const required = [intro, profile, enterButton, backButton, profileImage, profileCopy,
+  const required = [intro, profile, choicePage, comingSoon, choiceBack, enterButton, backButton, profileImage, profileCopy,
     profileName, profileBio, memberCount, dvdImage,
     document.getElementById("member-prev"), document.getElementById("member-next")];
 
@@ -867,10 +934,37 @@ body{overflow-x:clip}
     }
   }
 
+  function showMenu() {
+    window.clearTimeout(transitionTimer);
+    intro.style.display = "none";
+    profile.classList.remove("visible");
+    profile.setAttribute("aria-hidden", "true");
+    comingSoon.classList.remove("visible");
+    comingSoon.setAttribute("aria-hidden", "true");
+    choicePage.classList.add("visible");
+    choicePage.setAttribute("aria-hidden", "false");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function showComingSoon() {
+    window.history.pushState({ veloraScreen: "coming-soon" }, "", "#coming-soon");
+    intro.style.display = "none";
+    choicePage.classList.remove("visible");
+    choicePage.setAttribute("aria-hidden", "true");
+    profile.classList.remove("visible");
+    profile.setAttribute("aria-hidden", "true");
+    comingSoon.classList.add("visible");
+    comingSoon.setAttribute("aria-hidden", "false");
+    document.body.style.background = "#fff";
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
   function showProfile() {
     window.clearTimeout(transitionTimer);
     intro.style.display = "none";
     intro.style.pointerEvents = "none";
+    choicePage.classList.remove("visible");
+    choicePage.setAttribute("aria-hidden", "true");
     profile.classList.add("visible");
     profile.setAttribute("aria-hidden", "false");
     document.body.style.background = "#fff";
@@ -880,6 +974,10 @@ body{overflow-x:clip}
 
   function showIntro() {
     window.clearTimeout(transitionTimer);
+    choicePage.classList.remove("visible");
+    choicePage.setAttribute("aria-hidden", "true");
+    comingSoon.classList.remove("visible");
+    comingSoon.setAttribute("aria-hidden", "true");
     profile.classList.remove("visible");
     profile.setAttribute("aria-hidden", "true");
     intro.style.display = "grid";
@@ -894,14 +992,25 @@ body{overflow-x:clip}
     intro.style.opacity = "0";
     intro.style.transform = "translateY(-10px) scale(.99)";
     intro.style.pointerEvents = "none";
-    transitionTimer = window.setTimeout(showProfile, 420);
+    transitionTimer = window.setTimeout(showMenu, 420);
   });
 
-  backButton.addEventListener("click", showIntro);
+  backButton.addEventListener("click", showMenu);
+  choiceBack.addEventListener("click", showIntro);
+  document.getElementById("crew-choice").addEventListener("click", showProfile);
+  document.getElementById("soon-choice").addEventListener("click", showComingSoon);
+  window.addEventListener("popstate", () => {
+    if (comingSoon.classList.contains("visible")) showMenu();
+  });
   document.getElementById("member-prev").addEventListener("click", () => updateMember(activeMember - 1));
   document.getElementById("member-next").addEventListener("click", () => updateMember(activeMember + 1));
 
   document.addEventListener("keydown", (event) => {
+    if (comingSoon.classList.contains("visible")) return;
+    if (choicePage.classList.contains("visible")) {
+      if (event.key === "Escape") showIntro();
+      return;
+    }
     if (!profile.classList.contains("visible")) return;
     if (event.key === "ArrowLeft") updateMember(activeMember - 1);
     if (event.key === "ArrowRight") updateMember(activeMember + 1);
