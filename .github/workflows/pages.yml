@@ -35,12 +35,15 @@ jobs:
           }
 
           const required = [
-            'VELORA', 'WHO AM I', 'Personal Archive', 'Artist', 'Apps', 'Projects',
+            'VELORA', 'WHO AM I', 'Personal Archive', 'Artist', 'Apps',
             'Books &amp; Manga', 'Games', 'Instruments', 'KAIRO', 'SATOSHI WIZARD',
             'member-prev', 'member-next', 'member-who-dvd'
           ];
           for (const item of required) {
             if (!html.includes(item)) throw new Error('Required site content missing: ' + item);
+          }
+          if (/<strong>\\s*Projects\\s*<\\/strong>/i.test(html)) {
+            throw new Error('Projects archive card should remain removed.');
           }
           if (html.includes('corner-view') || html.includes('member-who-name')) {
             throw new Error('Obsolete duplicate profile system remains in the page.');
