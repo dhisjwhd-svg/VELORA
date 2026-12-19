@@ -101,6 +101,15 @@ h1{margin:0;font-size:clamp(72px,12vw,168px);font-weight:600;letter-spacing:-.10
 @media(prefers-reduced-motion:reduce){#corner-view.visible,.corner-hero:before{animation:none}}
 
 
+
+/* Match Niche's bold Syne + DM Mono typography across the profile archive. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;500;600;700;800&display=swap');
+.member-who-niche,.member-archive-niche{font-family:"Syne",Inter,Arial,sans-serif}
+.member-who-heading h2,.member-who-niche .corner-who-copy h3,.member-archive-niche .corner-archive-heading h2,.member-archive-niche .corner-archive-card strong{font-family:"Syne",Inter,Arial,sans-serif;font-weight:800}
+.member-archive-niche .corner-archive-card strong{font-size:clamp(19px,2vw,25px);letter-spacing:-.065em;line-height:1.02}
+.member-archive-niche .corner-archive-card small,.member-archive-topline .corner-kicker,.member-archive-count span,.member-archive-niche .corner-archive-heading p{font-family:"DM Mono",monospace}
+.member-archive-niche .corner-archive-card{font-family:"Syne",Inter,Arial,sans-serif}
+
 /* Niche editorial treatment for WHO AM I + Personal Archive only. */
 .member-who-niche{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1fr);align-items:center;gap:clamp(28px,7vw,100px);width:100%;padding:clamp(58px,8vw,104px) 0;border-top:1px solid #e8e7e2;border-bottom:1px solid #e8e7e2;margin-top:clamp(32px,5vw,64px)}
 .member-who-heading .corner-kicker,.member-archive-topline .corner-kicker{display:flex;align-items:center;gap:12px;font:500 9px/1.5 'DM Mono',monospace;letter-spacing:.2em;color:#85857f}
