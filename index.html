@@ -228,7 +228,7 @@ function openCorner(){
  document.getElementById("corner-footer-name").textContent=member.name;
  document.getElementById("corner-top-meta").textContent="VELORA / "+member.name;
  document.getElementById("corner-bio").textContent=member.bio||"A little introduction coming soon.";
- document.getElementById("corner-tagline").textContent="Scroll down and get to know "+member.name+".";
+ document.getElementById("corner-tagline").textContent=member.bio||"A little introduction coming soon.";
  document.getElementById("corner-empty").textContent=member.name+"'s personal archive is ready for their own collections and entries.";
  void cornerView.offsetWidth;
  cornerView.classList.add("visible");
