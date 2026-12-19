@@ -655,6 +655,71 @@ body{overflow-x:clip}
   #intro .art{width:min(100%,440px)}
 }
 
+
+
+/* WHO AM I: clearer type scale and a tighter, more intentional DVD pairing. */
+#after-enter .member-who-niche{
+  grid-template-columns:minmax(0,.9fr) minmax(280px,1.1fr);
+  column-gap:clamp(18px,2.8vw,38px);
+  row-gap:22px;
+  padding:clamp(38px,4.2vw,56px) 0;
+}
+#after-enter .member-who-heading .corner-kicker{
+  font-size:clamp(10px,.78vw,12px);
+  letter-spacing:.17em;
+}
+#after-enter .member-who-heading h2{
+  font-size:clamp(3.6rem,6.8vw,6rem);
+  line-height:.92;
+  letter-spacing:-.08em;
+}
+#after-enter .member-who-description{
+  max-width:44ch;
+  margin-top:clamp(16px,1.8vw,24px);
+  font-size:clamp(1rem,1.12vw,1.12rem);
+  line-height:1.85;
+}
+#after-enter .member-who-dvd-frame{
+  height:clamp(230px,25vw,320px);
+  max-width:560px;
+  justify-self:start;
+  margin-left:0;
+}
+#after-enter .member-who-dvd{
+  width:clamp(190px,21vw,275px);
+}
+#after-enter .member-archive-niche .corner-archive-heading p{
+  font-size:clamp(.82rem,.9vw,.9rem);
+}
+#after-enter .member-archive-niche .corner-archive-card small{
+  font-size:clamp(.68rem,.72vw,.74rem);
+}
+@media(max-width:680px){
+  #after-enter .member-who-niche{
+    grid-template-columns:minmax(0,1fr);
+    gap:20px;
+    padding:34px 0;
+  }
+  #after-enter .member-who-heading h2{
+    font-size:clamp(3.45rem,13vw,5.2rem);
+  }
+  #after-enter .member-who-description{
+    font-size:1rem;
+    line-height:1.8;
+    max-width:48ch;
+  }
+  #after-enter .member-who-dvd-frame{
+    width:100%;
+    max-width:460px;
+    height:clamp(225px,60vw,290px);
+    justify-self:center;
+    margin:0 auto;
+  }
+  #after-enter .member-who-dvd{
+    width:min(62vw,248px);
+  }
+}
+
 </style>
 </head>
 <body>
