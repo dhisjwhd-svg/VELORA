@@ -809,15 +809,48 @@ body{overflow-x:clip}
 #choice-page .choice-back:focus-visible{outline-color:#d99acb}
 #choice-page .choice-card-index{color:#888}
 #choice-page .crew-card .choice-emblem{color:#d98ab9}
-#choice-page .soon-card .choice-emblem{color:#a98be8}
+#choice-page .journal-card .choice-emblem{color:#d98ab9}
 #choice-page .choice-card-title{color:#171717}
 #choice-page .choice-card-copy{color:#777}
 #choice-page .choice-card-action{color:#777}
 #choice-page .choice-card-action b{color:#d98ab9}
-#choice-page .soon-card .choice-card-action b{color:#a98be8}
+#choice-page .journal-card .choice-card-action b{color:#d98ab9}
 #choice-page .choice-footer{border-top-color:rgba(190,151,199,.35)}
-#coming-soon{display:none;position:fixed;inset:0;z-index:20;background:#fff;min-height:100svh}
+#coming-soon{display:none;position:fixed;inset:0;z-index:20;background:#fff;min-height:100svh;overflow-y:auto;overscroll-behavior:contain}
 #coming-soon.visible{display:block}
+.journal-shell{width:min(1180px,100%);margin:0 auto;padding:clamp(24px,5vw,64px)}
+.journal-topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid #eee8eb;color:#8b7d84;font:500 9px/1.5 'DM Mono',monospace;letter-spacing:.16em}
+.journal-back,.journal-footer button{border:0;background:none;padding:8px 0;color:#5e5058;font:500 10px/1 'DM Mono',monospace;letter-spacing:.14em;cursor:pointer}
+.journal-back:hover,.journal-footer button:hover{color:#c56e9e}
+.journal-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.82fr);align-items:center;gap:clamp(38px,8vw,100px);padding:clamp(54px,9vw,110px) 0}
+.journal-kicker,.journal-meta,.journal-book-top,.journal-book-bottom,.journal-section-head>span,.journal-entry>span,.journal-entry>b,.journal-footer>span{font:500 9px/1.6 'DM Mono',monospace;letter-spacing:.16em;color:#927e89}
+.journal-kicker{margin:0 0 18px}
+.journal-intro h1{margin:0;color:#171217;font:600 clamp(58px,9vw,108px)/.9 Syne,Arial,sans-serif;letter-spacing:-.09em}
+.journal-lead{max-width:510px;margin:24px 0;color:#776c72;font:400 14px/1.9 Manrope,Arial,sans-serif}
+.journal-meta{display:flex;flex-wrap:wrap;gap:12px 28px;padding-top:18px;border-top:1px solid #eee8eb}
+.journal-book-wrap{display:grid;place-items:center;perspective:1000px}
+.journal-book{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,370px);aspect-ratio:.72;padding:30px 24px;color:#79576a;background:linear-gradient(135deg,#fffafc 0%,#f8eaf1 48%,#f3e0eb 100%);border:1px solid #e7cbd9;box-shadow:12px 14px 0 #ead8e1,18px 20px 32px #2c17200e,inset 8px 0 12px #fff9;transform:rotate(2deg);text-align:center}
+.journal-book:before{content:'';position:absolute;inset:12px;border:1px solid #dcbacb;pointer-events:none}
+.journal-book:after{content:'';position:absolute;left:26px;top:0;bottom:0;width:1px;background:#e4c6d5}
+.journal-book-top,.journal-book-bottom{position:absolute;left:20px;right:20px;color:#98788a;font-size:8px}
+.journal-book-top{top:31px}.journal-book-bottom{bottom:31px}
+.journal-flower{width:90px;height:90px;margin-bottom:30px;color:#c47ca0}
+.journal-book-title{margin:0;color:#604658;font:600 clamp(34px,5vw,48px)/1 Syne,Arial,sans-serif;letter-spacing:-.07em}
+.journal-book-subtitle{margin:12px 0 0;color:#a17d90;font:500 8px/1.5 'DM Mono',monospace;letter-spacing:.15em}
+.journal-section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:18px;border-bottom:1px solid #e9e3e6}
+.journal-section-head h2{margin:0;color:#211820;font:600 clamp(27px,4vw,42px)/1 Syne,Arial,sans-serif;letter-spacing:-.06em}
+.journal-entries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:14px}
+.journal-entry{min-height:220px;padding:24px;border:1px solid #eee7eb;background:linear-gradient(145deg,#fff 0%,#fdfafb 100%)}
+.journal-entry h3{margin:24px 0 10px;color:#211820;font:600 clamp(21px,2.6vw,28px)/1.08 Syne,Arial,sans-serif;letter-spacing:-.055em}
+.journal-entry p{margin:0;color:#786d73;font:400 13px/1.85 Manrope,Arial,sans-serif}
+.journal-entry>b{display:block;margin-top:20px;color:#b17c96;font-size:8px}
+.journal-note{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-top:44px;padding:28px 30px;background:#fbf4f8;border:1px solid #f0e2e9}
+.journal-note h2{margin:0 0 8px;color:#3d2d37;font:600 25px/1 Syne,Arial,sans-serif;letter-spacing:-.05em}
+.journal-note p{max-width:650px;margin:0;color:#806f79;font:400 13px/1.8 Manrope,Arial,sans-serif}
+.journal-note>span{color:#c47ca0;font-size:48px}
+.journal-footer{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0 4px;margin-top:18px;border-top:1px solid #eee8eb}
+@media(max-width:720px){.journal-shell{padding:22px}.journal-topbar{align-items:flex-start}.journal-topbar>span{max-width:125px;text-align:right}.journal-hero{grid-template-columns:1fr;gap:42px;padding:48px 0}.journal-book{width:min(78%,330px)}.journal-entries{grid-template-columns:1fr}.journal-entry{min-height:0}.journal-section-head{align-items:flex-start;flex-direction:column;gap:8px}.journal-note{padding:22px}.journal-footer{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.journal-book{transform:none}}
 @media(max-width:640px){#choice-page{padding:76px 20px 26px}.choice-title{font-size:clamp(3.2rem,14vw,5.5rem)}.choice-grid{grid-template-columns:1fr}.choice-card{min-height:250px}.choice-emblem{width:62px;height:62px;margin:17px 0}.choice-footer{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.choice-card{transition:none}.choice-page.visible{animation:none}}
 
@@ -928,20 +961,55 @@ body{overflow-x:clip}
         <span class="choice-card-copy">Meet the minds, personalities, and stories aboard VELORA.</span>
         <span class="choice-card-action">BOARD THE CREW <b>↗</b></span>
       </button>
-      <button class="choice-card soon-card" id="soon-choice" type="button">
-        <span class="choice-card-index">02 / NEXT DESTINATION</span>
-        <span class="choice-emblem soon-emblem" aria-hidden="true">
-          <svg viewBox="0 0 88 88" fill="none"><circle cx="44" cy="44" r="29" stroke="currentColor" stroke-width="1.5"/><circle cx="44" cy="44" r="19" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4"/><path d="m44 22 6 22-6 22-6-22 6-22Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M44 15v6m0 46v6M15 44h6m46 0h6" stroke="currentColor" stroke-width="1.5"/></svg>
+      <button class="choice-card journal-card" id="soon-choice" type="button">
+        <span class="choice-card-index">02 / THE JOURNAL</span>
+        <span class="choice-emblem" aria-hidden="true">
+          <svg viewBox="0 0 88 88" fill="none"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="44" r="34" opacity=".28"/><path d="M44 12c-4 8-8 13-8 19 0 5 3 8 8 8s8-3 8-8c0-6-4-11-8-19Z"/><path d="M76 44c-8-4-13-8-19-8-5 0-8 3-8 8s3 8 8 8c6 0 11-4 19-8Z"/><path d="M44 76c4-8 8-13 8-19 0-5-3-8-8-8s-8 3-8 8c0 6 4 11 8 19Z"/><path d="M12 44c8 4 13 8 19 8 5 0 8-3 8-8s-3-8-8-8c-6 0-11 4-19 8Z"/><path d="M66.6 21.4c-8 1-14 1-18 5-4 4-4 8 0 12s8 4 12 0c4-4 4-10 6-17Z"/><path d="M21.4 66.6c1-8 1-14 5-18 4-4 8-4 12 0s4 8 0 12c-4 4-10 4-17 6Z"/><circle cx="44" cy="44" r="5"/></g><circle cx="44" cy="44" r="2" fill="currentColor"/></svg>
         </span>
-        <span class="choice-card-title">COMING SOON</span>
-        <span class="choice-card-copy">A new destination is being charted.</span>
-        <span class="choice-card-action">EXPLORE LATER <b>↗</b></span>
+        <span class="choice-card-title">THE JOURNAL</span>
+        <span class="choice-card-copy">Notes, ideas, projects, and things worth keeping.</span>
+        <span class="choice-card-action">OPEN THE JOURNAL <b>↗</b></span>
       </button>
     </div>
     <div class="choice-footer"><span>SET SAIL. STAY CURIOUS.</span><span>EST. VELORA</span></div>
   </div>
 </section>
-<section id="coming-soon" aria-label="Coming soon" aria-hidden="true"></section>
+<section id="coming-soon" aria-label="The VELORA journal" aria-hidden="true">
+  <div class="journal-shell">
+    <header class="journal-topbar">
+      <button class="journal-back" id="journal-back" type="button">← BACK TO ENTRELIA</button>
+      <span>VELORA / FIELD NOTES · VOL. 01</span>
+    </header>
+    <section class="journal-hero" aria-labelledby="journal-title">
+      <div class="journal-intro">
+        <p class="journal-kicker">A SHARED RECORD · OPENED 001</p>
+        <h1 id="journal-title">The Journal</h1>
+        <p class="journal-lead">A place for the ideas, people, projects, and little discoveries that make up VELORA. These pages collect what we are building, what inspires us, and where curiosity takes us next.</p>
+        <div class="journal-meta"><span>FIELD NOTES &amp; IDEAS</span><span>AN ONGOING COLLECTION</span></div>
+      </div>
+      <div class="journal-book-wrap">
+        <article class="journal-book" aria-label="The Journal book cover with the VELORA cherry blossom emblem">
+          <span class="journal-book-top">VELORA · THE CREW EDITION</span>
+          <svg class="journal-flower" viewBox="0 0 88 88" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="44" r="34" opacity=".28"/><path d="M44 12c-4 8-8 13-8 19 0 5 3 8 8 8s8-3 8-8c0-6-4-11-8-19Z"/><path d="M76 44c-8-4-13-8-19-8-5 0-8 3-8 8s3 8 8 8c6 0 11-4 19-8Z"/><path d="M44 76c4-8 8-13 8-19 0-5-3-8-8-8s-8 3-8 8c0 6 4 11 8 19Z"/><path d="M12 44c8 4 13 8 19 8 5 0 8-3 8-8s-3-8-8-8c-6 0-11 4-19 8Z"/><path d="M66.6 21.4c-8 1-14 1-18 5-4 4-4 8 0 12s8 4 12 0c4-4 4-10 6-17Z"/><path d="M21.4 66.6c1-8 1-14 5-18 4-4 8-4 12 0s4 8 0 12c-4 4-10 4-17 6Z"/><circle cx="44" cy="44" r="5"/></g><circle cx="44" cy="44" r="2" fill="currentColor"/></svg>
+          <h2 class="journal-book-title">The Journal</h2>
+          <p class="journal-book-subtitle">NOTES FROM OUR SHARED WORLD</p>
+          <span class="journal-book-bottom">COLLECTED WITH CURIOSITY · 001</span>
+        </article>
+      </div>
+    </section>
+    <section class="journal-pages" aria-labelledby="journal-pages-title">
+      <div class="journal-section-head"><h2 id="journal-pages-title">Pages from the journal.</h2><span>SELECTED NOTES / 01—04</span></div>
+      <div class="journal-entries">
+        <article class="journal-entry"><span>01 / THE CREW</span><h3>Different people, one shared world</h3><p>VELORA brings together distinct personalities, interests, and creative perspectives. The crew is not about everyone being the same; it is about making room for each person to contribute their own point of view.</p><b>PEOPLE &amp; PERSONALITIES</b></article>
+        <article class="journal-entry"><span>02 / THE WORKSHOP</span><h3>Turning ideas into experiences</h3><p>Websites, interfaces, experiments, and small concepts can all begin as rough ideas. The workshop is where those ideas are shaped, tested, refined, and turned into things people can actually explore.</p><b>CREATIVE PROCESS</b></article>
+        <article class="journal-entry"><span>03 / THE COLLECTION</span><h3>Things that inspire what we make</h3><p>Stories, games, art, music, design, and the wider internet all offer something worth discovering. Keeping track of those influences helps make the creative process richer and more personal.</p><b>INSPIRATION &amp; INTERESTS</b></article>
+        <article class="journal-entry"><span>04 / WHAT COMES NEXT</span><h3>Leave room for the unexpected</h3><p>VELORA is a growing project. New ideas, collaborations, experiments, and destinations can find their place here as they take shape. The best part is not knowing every chapter in advance.</p><b>ONGOING DISCOVERIES</b></article>
+      </div>
+    </section>
+    <aside class="journal-note"><div><h2>More pages will follow.</h2><p>This journal can grow alongside VELORA, with future notes about the crew, creative work, shared interests, and new things worth exploring.</p></div><span aria-hidden="true">✿</span></aside>
+    <footer class="journal-footer"><button id="journal-footer-back" type="button">← RETURN TO ENTRELIA</button><span>END OF CURRENT VOLUME · 001</span></footer>
+  </div>
+</section>
 
 <section id="after-enter" aria-label="VELORA team members" aria-hidden="true">
   <button class="edge-turn edge-turn-prev" id="edge-prev" type="button" aria-label="Previous teammate">
@@ -1162,6 +1230,8 @@ body{overflow-x:clip}
   choiceBack.addEventListener("click", showIntro);
   document.getElementById("crew-choice").addEventListener("click", showProfile);
   document.getElementById("soon-choice").addEventListener("click", showComingSoon);
+  document.getElementById("journal-back").addEventListener("click", showMenu);
+  document.getElementById("journal-footer-back").addEventListener("click", showMenu);
   // Coming Soon is an internal screen; keep the browser URL at the site root.
   if (window.location.hash) {
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -1172,7 +1242,10 @@ body{overflow-x:clip}
   document.getElementById("member-next").addEventListener("click", () => updateMember(activeMember + 1));
 
   document.addEventListener("keydown", (event) => {
-    if (comingSoon.classList.contains("visible")) return;
+    if (comingSoon.classList.contains("visible")) {
+      if (event.key === "Escape") showMenu();
+      return;
+    }
     if (choicePage.classList.contains("visible")) {
       if (event.key === "Escape") showIntro();
       return;
