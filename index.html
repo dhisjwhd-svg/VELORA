@@ -883,6 +883,31 @@ body{overflow-x:clip}
   .edge-turn,.member-arrow{transition:none}
 }
 
+
+/* Minimal cherry-blossom Coming Soon destination. */
+#coming-soon{display:none;position:fixed;inset:0;z-index:20;min-height:100svh;background:#fff;color:#171717;overflow:hidden}
+#coming-soon.visible{display:grid;place-items:center;animation:comingPageIn .65s cubic-bezier(.2,.75,.25,1) both}
+.coming-back{position:absolute;top:clamp(24px,4vw,48px);left:clamp(22px,5vw,64px);display:inline-flex;align-items:center;gap:12px;padding:10px 0;border:0;background:transparent;color:#555;font:500 9px/1 "DM Mono",monospace;letter-spacing:.18em;cursor:pointer;transition:color .2s ease,transform .2s ease}
+.coming-back span{font:400 17px/1 Manrope,Arial,sans-serif;color:#c58eae;transition:transform .2s ease}
+.coming-back:hover{color:#c58eae}.coming-back:hover span{transform:translateX(-4px)}
+.coming-back:focus-visible{outline:1px solid #c58eae;outline-offset:7px}
+.coming-composition{display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(90vw,520px);padding:64px 20px;text-align:center}
+.coming-overline,.coming-index,.coming-foot,.coming-corner{font-family:"DM Mono",monospace;font-weight:400;letter-spacing:.2em}
+.coming-overline{display:flex;align-items:center;gap:12px;color:#999;font-size:9px}
+.coming-overline i{width:3px;height:3px;border-radius:50%;background:#d6a0bd}
+.coming-blossom{width:clamp(58px,8vw,82px);height:auto;margin:clamp(32px,5vw,48px) 0 23px;color:#d49ab8;filter:drop-shadow(0 5px 12px #d49ab822);animation:blossomArrive .9s .12s cubic-bezier(.2,.75,.25,1) both}
+.coming-index{color:#aaa;font-size:8px;letter-spacing:.22em}
+.coming-composition h2{margin:15px 0 0;color:#171717;font:600 clamp(30px,5.6vw,48px)/1 "Syne",Manrope,Arial,sans-serif;letter-spacing:-.075em}
+.coming-rule{width:38px;height:1px;margin:22px 0 15px;background:linear-gradient(90deg,#e7c4d4,#c7b6e8)}
+.coming-composition p{margin:0;color:#999;font:400 11px/1.7 Manrope,Arial,sans-serif;letter-spacing:.04em}
+.coming-foot{margin-top:clamp(46px,7vw,70px);color:#c0b9bd;font-size:7px;letter-spacing:.24em}
+.coming-corner{position:absolute;bottom:clamp(22px,4vw,42px);color:#c1bfc0;font-size:7px}
+.coming-corner-left{left:clamp(22px,5vw,64px)}.coming-corner-right{right:clamp(22px,5vw,64px);font-size:12px;color:#d49ab8}
+@keyframes comingPageIn{from{opacity:0}to{opacity:1}}
+@keyframes blossomArrive{from{opacity:0;transform:translateY(10px) scale(.88) rotate(-12deg)}to{opacity:1;transform:translateY(0) scale(1) rotate(0)}}
+@media(max-width:520px){.coming-composition{padding:50px 12px}.coming-overline{font-size:8px}.coming-composition h2{font-size:clamp(29px,9vw,42px)}.coming-foot{margin-top:48px}}
+@media(prefers-reduced-motion:reduce){#coming-soon.visible,.coming-blossom{animation:none;opacity:1}}
+
 </style>
 </head>
 <body>
@@ -941,7 +966,33 @@ body{overflow-x:clip}
     <div class="choice-footer"><span>SET SAIL. STAY CURIOUS.</span><span>EST. VELORA</span></div>
   </div>
 </section>
-<section id="coming-soon" aria-label="Coming soon" aria-hidden="true"></section>
+<section id="coming-soon" aria-label="Coming soon" aria-hidden="true">
+  <button class="coming-back" id="coming-back" type="button" aria-label="Return to destinations">
+    <span aria-hidden="true">←</span> BACK
+  </button>
+  <div class="coming-composition">
+    <span class="coming-overline">VELORA <i></i> A NEW CHAPTER</span>
+    <svg class="coming-blossom" viewBox="0 0 120 120" fill="none" role="img" aria-label="Cherry blossom symbol">
+      <g stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 12c-5 9-12 17-12 26 0 7 5 12 12 12s12-5 12-12c0-9-7-17-12-26Z"/>
+        <path d="M108 60c-9-5-17-12-26-12-7 0-12 5-12 12s5 12 12 12c9 0 17-7 26-12Z"/>
+        <path d="M60 108c5-9 12-17 12-26 0-7-5-12-12-12s-12 5-12 12c0 9 7 17 12 26Z"/>
+        <path d="M12 60c9 5 17 12 26 12 7 0 12-5 12-12s-5-12-12-12c-9 0-17 7-26 12Z"/>
+        <path d="M94 26c-10 1-20 1-26 7-5 5-5 12 0 17s12 5 17 0c6-6 6-16 9-24Z"/>
+        <path d="M26 94c1-10 1-20 7-26 5-5 12-5 17 0s5 12 0 17c-6 6-16 6-24 9Z"/>
+        <circle cx="60" cy="60" r="5"/>
+      </g>
+      <circle cx="60" cy="60" r="2" fill="currentColor"/>
+    </svg>
+    <span class="coming-index">02 / IN PROGRESS</span>
+    <h2>COMING SOON</h2>
+    <span class="coming-rule"></span>
+    <p>Something new is taking shape.</p>
+    <span class="coming-foot">PLEASE VISIT AGAIN</span>
+  </div>
+  <span class="coming-corner coming-corner-left">EST. VELORA</span>
+  <span class="coming-corner coming-corner-right">✳</span>
+</section>
 
 <section id="after-enter" aria-label="VELORA team members" aria-hidden="true">
   <button class="edge-turn edge-turn-prev" id="edge-prev" type="button" aria-label="Previous teammate">
@@ -1162,6 +1213,7 @@ body{overflow-x:clip}
   choiceBack.addEventListener("click", showIntro);
   document.getElementById("crew-choice").addEventListener("click", showProfile);
   document.getElementById("soon-choice").addEventListener("click", showComingSoon);
+  document.getElementById("coming-back").addEventListener("click", showMenu);
   // Coming Soon is an internal screen; keep the browser URL at the site root.
   if (window.location.hash) {
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
