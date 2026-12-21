@@ -882,6 +882,44 @@ body{overflow-x:clip}
  .journal-page-controls button{min-width:54px;font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){.journal-book{transform:none}.journal-paper-stage{animation:none}.journal-turn-button{transition:none}}
+
+/* Kindle-inspired journal reader: cover is the entire first screen. */
+#coming-soon{background:radial-gradient(ellipse at 50% 42%,#fff 0%,#fbf7f9 62%,#f5eef2 100%)}
+.journal-book-stage{min-height:100svh;padding:0 clamp(18px,5vw,64px);display:flex;flex-direction:column}
+.journal-reader-top,.journal-reader-bottom{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;min-height:66px;border-bottom:1px solid #e9e1e5;color:#988a91;font:500 9px/1.4 'DM Mono',monospace;letter-spacing:.14em}
+.journal-reader-top>span:nth-child(2){text-align:center}.journal-reader-top>span:last-child{text-align:right}
+.journal-reader-top .journal-back{justify-self:start}
+.journal-reader-cover-area{flex:1;display:grid;place-items:center;min-height:0;padding:clamp(22px,5vh,56px) 0}
+.journal-reader-cover-area .journal-book-wrap{width:100%;height:100%;perspective:1600px}
+.journal-reader-cover-area .journal-book{width:min( min(68vw,390px), 46vh);min-width:245px;max-height: min(70vh,610px);aspect-ratio:.705;transform:rotateY(-5deg) rotateZ(-1deg);box-shadow:inset 13px 0 18px #fff9,7px 7px 0 #e8d7df,12px 12px 0 #d8c0cc,25px 30px 55px #2b172027;transition:transform .35s ease,box-shadow .35s ease}
+.journal-reader-cover-area .journal-book:hover{transform:rotateY(-2deg) rotateZ(0deg) translateY(-3px);box-shadow:inset 13px 0 18px #fff9,7px 7px 0 #e8d7df,12px 12px 0 #d8c0cc,30px 35px 62px #2b17202c}
+.journal-reader-bottom{border-top:1px solid #e9e1e5;border-bottom:0;min-height:72px}
+.journal-reader-bottom>span:last-child{text-align:right}
+.journal-reader-arrow{justify-self:center;display:grid;place-items:center;width:46px;height:46px;border:1px solid #dfc6d2;border-radius:50%;background:#fff;color:#98677f;cursor:pointer;box-shadow:0 3px 12px #6c42520d;transition:transform .2s,background .2s,box-shadow .2s}
+.journal-reader-arrow svg{width:20px;height:20px}
+.journal-reader-arrow:hover{transform:translateX(3px);background:#f8edf2;box-shadow:0 5px 18px #6c42521c}
+.journal-paper-stage{min-height:100svh;padding:0 clamp(18px,5vw,64px);background:radial-gradient(ellipse at 50% 45%,#fff 0%,#fbf9f6 72%,#f2efec 100%)}
+.journal-paper-toolbar{min-height:66px;border-bottom:1px solid #e9e1e5}
+.journal-paper-wrap{min-height:calc(100svh - 140px);align-items:center}
+.journal-paper{width:min(100%,760px);min-height:min(690px,calc(100svh - 190px));box-shadow:0 20px 65px #392b3215,0 2px 6px #392b3209}
+.journal-paper-footer{min-height:72px}
+.journal-page-controls{gap:15px}
+.journal-page-controls button{display:grid;place-items:center;width:38px;height:38px;min-width:38px;border:1px solid #e1d4da;border-radius:50%;font-size:17px;transition:background .2s,transform .2s}
+.journal-page-controls button:not(:disabled):hover{background:#f8edf2;transform:translateY(-1px)}
+.journal-page-controls button:disabled{opacity:.25}
+@media(max-width:600px){
+ .journal-reader-top,.journal-reader-bottom{min-height:58px;font-size:8px}
+ .journal-reader-cover-area{padding:24px 0}
+ .journal-reader-cover-area .journal-book{width:min(72vw,330px);min-width:0;max-height:66vh}
+ .journal-reader-bottom{min-height:64px}
+ .journal-paper-stage{padding:0 13px}
+ .journal-paper-wrap{min-height:calc(100svh - 122px);padding:16px 0}
+ .journal-paper{min-height:610px;padding:62px 18px 62px}
+ .journal-paper-content{margin-left:25px}
+ .journal-paper-footer{min-height:64px}
+}
+@media(prefers-reduced-motion:reduce){.journal-reader-cover-area .journal-book,.journal-reader-arrow,.journal-page-controls button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -942,48 +980,23 @@ body{overflow-x:clip}
 </section>
 <section id="coming-soon" aria-label="The VELORA journal" aria-hidden="true">
 <div class="journal-book-stage" id="journal-cover">
-<header class="journal-cover-bar"><button class="journal-back" id="journal-back" type="button">← BACK TO ENTRELIA</button><span>VELORA / FIELD NOTES / VOL. 01</span></header>
-<main class="journal-cover-main">
-<div class="journal-cover-copy"><span class="journal-overline">A SHARED RECORD · VOLUME ONE</span><h1 class="journal-display-title">The<br><em>Journal.</em></h1><p class="journal-description">A keepsake of the ideas we follow, the things we create, the stories that stay with us, and the small moments that become part of our story.</p><span class="journal-edition">THE VELORA CREW EDITION · 2026</span></div>
+<header class="journal-reader-top"><button class="journal-back" id="journal-back" type="button" aria-label="Back to Entrelia">← ENTRELIA</button><span>VELORA READER</span><span>VOL. 01</span></header>
+<main class="journal-reader-cover-area">
 <div class="journal-book-wrap"><article class="journal-book" aria-label="Pink and white VELORA hardcover journal"><span class="journal-book-top">VELORA · THE CREW EDITION</span>
 <svg class="journal-flower" viewBox="0 0 88 88" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="44" r="34" opacity=".28"/><path d="M44 12c-4 8-8 13-8 19 0 5 3 8 8 8s8-3 8-8c0-6-4-11-8-19Z"/><path d="M76 44c-8-4-13-8-19-8-5 0-8 3-8 8s3 8 8 8c6 0 11-4 19-8Z"/><path d="M44 76c4-8 8-13 8-19 0-5-3-8-8-8s-8 3-8 8c0 6 4 11 8 19Z"/><path d="M12 44c8 4 13 8 19 8 5 0 8-3 8-8s-3-8-8-8c-6 0-11 4-19 8Z"/><path d="M66.6 21.4c-8 1-14 1-18 5-4 4-4 8 0 12s8 4 12 0c4-4 4-10 6-17Z"/><path d="M21.4 66.6c1-8 1-14 5-18 4-4 8-4 12 0s4 8 0 12c-4 4-10 4-17 6Z"/><circle cx="44" cy="44" r="5"/><path d="M44 2v6M86 44h-6M44 86v-6M2 44h6" opacity=".55"/></g><circle cx="44" cy="44" r="2" fill="currentColor"/></svg>
 <h2 class="journal-book-title">The Journal</h2><p class="journal-book-subtitle">NOTES FROM OUR SHARED WORLD</p><span class="journal-book-bottom">COLLECTED WITH CURIOSITY · 001</span></article></div>
 </main>
-<footer class="journal-cover-footer"><span>AN ONGOING COLLECTION</span><button class="journal-turn-button" id="journal-open" type="button">OPEN THE JOURNAL <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>4 ENTRIES · VOL. 01</span></footer>
+<footer class="journal-reader-bottom"><span>THE VELORA CREW EDITION</span><button class="journal-reader-arrow" id="journal-open" type="button" aria-label="Turn to the first page" title="Turn to the first page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>01 / 04</span></footer>
 </div>
 <div class="journal-paper-stage" id="journal-paper" aria-hidden="true" hidden>
 <header class="journal-paper-toolbar"><button class="journal-paper-back" id="journal-paper-back" type="button">← COVER</button><span>VELORA / FIELD NOTES</span><span id="journal-toolbar-page">PAGE 01 / 04</span></header>
 <main class="journal-paper-wrap">
-<article class="journal-paper journal-page" data-page="0" aria-label="Journal page 1">
-<div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content">
-<p class="journal-paper-date">01 · THE BEGINNING</p><h2>A place to begin.</h2>
-<p>Every collection begins with a first page. This one belongs to the people, ideas, and little discoveries that make VELORA what it is.</p>
-<p>Some thoughts arrive fully formed. Others begin as a sketch in the margin, a late-night conversation, or a question that follows us around until we finally give it a place to live.</p>
-<p>These pages are here to keep those beginnings — not polished versions of everything, but honest notes from the middle of making, learning, and finding our way.</p>
-<p class="journal-signoff">— THE VELORA CREW</p></div><span class="journal-page-number">01</span></article>
-<article class="journal-paper journal-page" data-page="1" aria-label="Journal page 2" hidden>
-<div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content">
-<p class="journal-paper-date">02 · THE WORK IN PROGRESS</p><h2>Things we bring to life.</h2>
-<p>A project rarely starts as the thing it becomes. First comes a loose idea; then a name, a rough outline, a version that needs changing, and the patience to keep shaping it.</p>
-<p>VELORA is a place for that process. The experiments, the creative detours, the details that take longer than expected, and the satisfaction of seeing separate pieces become one shared world.</p>
-<p>We want to remember the making, not only the finished result. Every revision leaves a trace of how far an idea has travelled.</p>
-<p class="journal-signoff">— NOTES ON CREATING</p></div><span class="journal-page-number">02</span></article>
-<article class="journal-paper journal-page" data-page="2" aria-label="Journal page 3" hidden>
-<div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content">
-<p class="journal-paper-date">03 · THE STORIES WE KEEP</p><h2>What stays with us.</h2>
-<p>Stories have a way of becoming part of our own. A scene, a melody, a character, a page in a book — sometimes a small moment gives us a new way to look at something familiar.</p>
-<p>We collect the things that move our curiosity: the worlds we revisit, the music that finds the right mood, the games that invite us to explore, and the ideas that keep unfolding after the screen goes dark.</p>
-<p>This is a reminder to stay curious and make room for inspiration wherever it appears.</p>
-<p class="journal-signoff">— THE PERSONAL ARCHIVE</p></div><span class="journal-page-number">03</span></article>
-<article class="journal-paper journal-page" data-page="3" aria-label="Journal page 4" hidden>
-<div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content">
-<p class="journal-paper-date">04 · A NOTE TO WHAT COMES NEXT</p><h2>Leave room for more.</h2>
-<p>Not every page needs an ending. Some ideas are waiting for the right time; others will change shape when we learn something new.</p>
-<p>May this journal keep growing with the crew — a record of what we tried, what surprised us, what we learned, and what we decide to make next.</p>
-<p>For now, this is not a conclusion. It is simply a bookmark in a much longer story.</p>
-<p class="journal-signoff">— UNTIL THE NEXT ENTRY</p></div><span class="journal-page-number">04</span></article>
+<article class="journal-paper journal-page" data-page="0" aria-label="Journal page 1"><div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content"><p class="journal-paper-date">01 · THE BEGINNING</p><h2>A place to begin.</h2><p>Every collection begins with a first page. This one belongs to the people, ideas, and little discoveries that make VELORA what it is.</p><p>Some thoughts arrive fully formed. Others begin as a sketch in the margin, a late-night conversation, or a question that follows us around until we finally give it a place to live.</p><p>These pages are here to keep those beginnings — not polished versions of everything, but honest notes from the middle of making, learning, and finding our way.</p><p class="journal-signoff">— THE VELORA CREW</p></div><span class="journal-page-number">01</span></article>
+<article class="journal-paper journal-page" data-page="1" aria-label="Journal page 2" hidden><div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content"><p class="journal-paper-date">02 · THE WORK IN PROGRESS</p><h2>Things we bring to life.</h2><p>A project rarely starts as the thing it becomes. First comes a loose idea; then a name, a rough outline, a version that needs changing, and the patience to keep shaping it.</p><p>VELORA is a place for that process. The experiments, the creative detours, the details that take longer than expected, and the satisfaction of seeing separate pieces become one shared world.</p><p>We want to remember the making, not only the finished result. Every revision leaves a trace of how far an idea has travelled.</p><p class="journal-signoff">— NOTES ON CREATING</p></div><span class="journal-page-number">02</span></article>
+<article class="journal-paper journal-page" data-page="2" aria-label="Journal page 3" hidden><div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content"><p class="journal-paper-date">03 · THE STORIES WE KEEP</p><h2>What stays with us.</h2><p>Stories have a way of becoming part of our own. A scene, a melody, a character, a page in a book — sometimes a small moment gives us a new way to look at something familiar.</p><p>We collect the things that move our curiosity: the worlds we revisit, the music that finds the right mood, the games that invite us to explore, and the ideas that keep unfolding after the screen goes dark.</p><p>This is a reminder to stay curious and make room for inspiration wherever it appears.</p><p class="journal-signoff">— THE PERSONAL ARCHIVE</p></div><span class="journal-page-number">03</span></article>
+<article class="journal-paper journal-page" data-page="3" aria-label="Journal page 4" hidden><div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content"><p class="journal-paper-date">04 · A NOTE TO WHAT COMES NEXT</p><h2>Leave room for more.</h2><p>Not every page needs an ending. Some ideas are waiting for the right time; others will change shape when we learn something new.</p><p>May this journal keep growing with the crew — a record of what we tried, what surprised us, what we learned, and what we decide to make next.</p><p>For now, this is not a conclusion. It is simply a bookmark in a much longer story.</p><p class="journal-signoff">— UNTIL THE NEXT ENTRY</p></div><span class="journal-page-number">04</span></article>
 </main>
-<footer class="journal-paper-footer"><span>VELORA · THE JOURNAL</span><div class="journal-page-controls"><button id="journal-page-prev" type="button" disabled>← PREV</button><span class="journal-page-indicator" id="journal-page-indicator">01 / 04</span><button id="journal-page-next" type="button">NEXT →</button></div></footer>
+<footer class="journal-paper-footer"><span>VELORA · THE JOURNAL</span><div class="journal-page-controls"><button id="journal-page-prev" type="button" disabled aria-label="Previous page">←</button><span class="journal-page-indicator" id="journal-page-indicator">01 / 04</span><button id="journal-page-next" type="button" aria-label="Next page">→</button></div></footer>
 </div>
 </section>>
 
