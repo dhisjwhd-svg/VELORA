@@ -916,6 +916,32 @@ body{overflow-x:clip}
   .edge-turn,.member-arrow{transition:none}
 }
 
+
+#coming-soon{display:none;position:fixed;inset:0;z-index:20;min-height:100svh;background:#fdfcfc;overflow-y:auto;overscroll-behavior:contain}
+#coming-soon.visible{display:block}
+.journal-book-stage,.journal-paper-stage{width:min(1220px,100%);min-height:100svh;margin:0 auto;padding:clamp(22px,4.5vw,58px) clamp(22px,6vw,82px);display:flex;flex-direction:column}
+.journal-cover-bar,.journal-paper-toolbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:18px;border-bottom:1px solid #eee7eb;color:#978a91;font:500 9px/1.5 'DM Mono',monospace;letter-spacing:.15em}
+.journal-back,.journal-paper-back{display:inline-flex;align-items:center;gap:10px;padding:9px 0;border:0;background:none;color:#5f5059;font:500 10px/1 'DM Mono',monospace;letter-spacing:.13em;cursor:pointer}
+.journal-back:hover,.journal-paper-back:hover{color:#c47ca0}
+.journal-cover-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);align-items:center;gap:clamp(34px,8vw,100px);padding:clamp(42px,7vw,88px) 0}
+.journal-cover-copy{max-width:520px}.journal-overline,.journal-edition,.journal-cover-footer>span,.journal-book-top,.journal-book-bottom,.journal-paper-date,.journal-page-number,.journal-paper-toolbar,.journal-paper-footer{font-family:'DM Mono',monospace;letter-spacing:.14em}
+.journal-overline{color:#b17d98;font-size:9px}.journal-display-title{margin:22px 0 18px;color:#241b21;font:700 clamp(66px,10vw,124px)/.82 Syne,Arial,sans-serif;letter-spacing:-.095em}.journal-display-title em{color:#bd7e9e;font-style:normal}
+.journal-description{max-width:390px;margin:0;color:#776b72;font:400 14px/1.95 Manrope,Arial,sans-serif}.journal-edition{display:block;margin-top:30px;padding-top:16px;border-top:1px solid #eee7eb;color:#9a8992;font-size:8px}
+.journal-book-wrap{display:grid;place-items:center;perspective:1200px}.journal-book{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,360px);aspect-ratio:.72;padding:34px 28px;color:#79576a;background:linear-gradient(135deg,#fffafd 0%,#f8eaf1 48%,#efd9e5 100%);border:1px solid #e5c7d6;box-shadow:inset 10px 0 16px #fff9,10px 12px 0 #e7d5de,17px 20px 36px #2b17201c;transform:rotate(1.8deg);text-align:center}
+.journal-book:before{content:'';position:absolute;inset:12px;border:1px solid #dcbacb;pointer-events:none}.journal-book:after{content:'';position:absolute;z-index:-1;left:27px;top:0;bottom:0;width:2px;background:linear-gradient(90deg,#d8b7c8,#fff9)}
+.journal-book-top,.journal-book-bottom{position:absolute;left:20px;right:20px;color:#98788a;font-size:8px}.journal-book-top{top:31px}.journal-book-bottom{bottom:31px}
+.journal-flower{width:92px;height:92px;margin-bottom:28px;color:#c47ca0;filter:drop-shadow(0 5px 8px #b77d9822)}.journal-book-title{margin:0;color:#604658;font:700 clamp(34px,5vw,48px)/1 Syne,Arial,sans-serif;letter-spacing:-.07em}.journal-book-subtitle{margin:12px 0 0;color:#a17d90;font:500 8px/1.5 'DM Mono',monospace;letter-spacing:.15em}
+.journal-cover-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid #eee7eb}.journal-cover-footer>span{color:#9a8992;font-size:8px}
+.journal-turn-button{display:inline-flex;align-items:center;gap:18px;padding:14px 17px;border:1px solid #d8b5c8;background:#fff;color:#765468;font:500 9px/1 'DM Mono',monospace;letter-spacing:.12em;cursor:pointer;transition:background .2s,color .2s,transform .2s}.journal-turn-button svg{width:17px;height:17px;transition:transform .2s}.journal-turn-button:hover{background:#f8eaf1;transform:translateY(-2px)}.journal-turn-button:hover svg{transform:translateX(4px)}
+.journal-paper-stage[hidden]{display:none}.journal-paper-stage{animation:journalPageIn .45s cubic-bezier(.2,.75,.25,1) both}.journal-paper-wrap{flex:1;display:grid;place-items:center;padding:clamp(22px,5vw,58px) 0}
+.journal-paper{position:relative;width:min(100%,790px);min-height:clamp(540px,68vh,760px);padding:clamp(74px,9vw,104px) clamp(30px,8vw,92px) 72px;background-color:#fffefa;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,#dce5ef 36px,#dce5ef 37px);background-position:0 32px;border:1px solid #e9e4df;box-shadow:0 14px 45px #2c1d220d,0 2px 5px #2c1d2208}
+.journal-paper:before{content:'';position:absolute;inset:10px;border:1px solid #f1ece8;pointer-events:none}.journal-paper-margin{position:absolute;top:0;bottom:0;left:clamp(42px,8vw,82px);width:1px;background:#e6bfc8}
+.journal-paper-content{position:relative;max-width:600px;margin-left:clamp(20px,3vw,36px);color:#4d4850}.journal-paper-date{margin:0 0 30px;color:#a17d90;font-size:8px;line-height:1.5}.journal-paper-content h2{margin:0 0 24px;color:#29232a;font:600 clamp(28px,4vw,40px)/1.15 Georgia,serif;letter-spacing:-.035em}.journal-paper-content p:not(.journal-paper-date){margin:0 0 17px;font:400 14px/36px Georgia,serif;letter-spacing:.01em}.journal-paper-content .journal-signoff{margin-top:26px;color:#a06e89;font-style:italic}.journal-page-number{position:absolute;right:30px;bottom:22px;color:#aa9ba1;font-size:8px}
+.journal-paper-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;border-top:1px solid #eee7eb;color:#9a8992;font-size:8px}.journal-paper-footer button{border:0;background:none;color:#765468;font:500 9px/1 'DM Mono',monospace;letter-spacing:.12em;cursor:pointer}
+@keyframes journalPageIn{from{opacity:0;transform:translateX(18px) rotateY(-2deg)}to{opacity:1;transform:none}}
+@media(max-width:720px){.journal-book-stage,.journal-paper-stage{padding:20px 20px 26px}.journal-cover-bar>span{max-width:125px;text-align:right}.journal-cover-main{grid-template-columns:1fr;gap:42px;padding:42px 0}.journal-cover-copy{max-width:none}.journal-display-title{font-size:clamp(64px,17vw,98px)}.journal-book{width:min(78%,320px)}.journal-cover-footer>span{font-size:7px}.journal-turn-button{gap:9px;padding:13px 12px;font-size:8px}.journal-paper{min-height:620px;padding:72px 24px 68px;background-position:0 28px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,#dce5ef 32px,#dce5ef 33px)}.journal-paper-margin{left:38px}.journal-paper-content{margin-left:28px}.journal-paper-content p:not(.journal-paper-date){font-size:13px;line-height:32px}.journal-paper-toolbar>span:nth-child(2){display:none}}
+@media(prefers-reduced-motion:reduce){.journal-book{transform:none}.journal-paper-stage{animation:none}.journal-turn-button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -975,41 +1001,22 @@ body{overflow-x:clip}
   </div>
 </section>
 <section id="coming-soon" aria-label="The VELORA journal" aria-hidden="true">
-  <div class="journal-shell">
-    <header class="journal-topbar">
-      <button class="journal-back" id="journal-back" type="button">← BACK TO ENTRELIA</button>
-      <span>VELORA / FIELD NOTES · VOL. 01</span>
-    </header>
-    <section class="journal-hero" aria-labelledby="journal-title">
-      <div class="journal-intro">
-        <p class="journal-kicker">A SHARED RECORD · OPENED 001</p>
-        <h1 id="journal-title">The Journal</h1>
-        <p class="journal-lead">A place for the ideas, people, projects, and little discoveries that make up VELORA. These pages collect what we are building, what inspires us, and where curiosity takes us next.</p>
-        <div class="journal-meta"><span>FIELD NOTES &amp; IDEAS</span><span>AN ONGOING COLLECTION</span></div>
-      </div>
-      <div class="journal-book-wrap">
-        <article class="journal-book" aria-label="The Journal book cover with the VELORA cherry blossom emblem">
-          <span class="journal-book-top">VELORA · THE CREW EDITION</span>
-          <svg class="journal-flower" viewBox="0 0 88 88" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="44" r="34" opacity=".28"/><path d="M44 12c-4 8-8 13-8 19 0 5 3 8 8 8s8-3 8-8c0-6-4-11-8-19Z"/><path d="M76 44c-8-4-13-8-19-8-5 0-8 3-8 8s3 8 8 8c6 0 11-4 19-8Z"/><path d="M44 76c4-8 8-13 8-19 0-5-3-8-8-8s-8 3-8 8c0 6 4 11 8 19Z"/><path d="M12 44c8 4 13 8 19 8 5 0 8-3 8-8s-3-8-8-8c-6 0-11 4-19 8Z"/><path d="M66.6 21.4c-8 1-14 1-18 5-4 4-4 8 0 12s8 4 12 0c4-4 4-10 6-17Z"/><path d="M21.4 66.6c1-8 1-14 5-18 4-4 8-4 12 0s4 8 0 12c-4 4-10 4-17 6Z"/><circle cx="44" cy="44" r="5"/></g><circle cx="44" cy="44" r="2" fill="currentColor"/></svg>
-          <h2 class="journal-book-title">The Journal</h2>
-          <p class="journal-book-subtitle">NOTES FROM OUR SHARED WORLD</p>
-          <span class="journal-book-bottom">COLLECTED WITH CURIOSITY · 001</span>
-        </article>
-      </div>
-    </section>
-    <section class="journal-pages" aria-labelledby="journal-pages-title">
-      <div class="journal-section-head"><h2 id="journal-pages-title">Pages from the journal.</h2><span>SELECTED NOTES / 01—04</span></div>
-      <div class="journal-entries">
-        <article class="journal-entry"><span>01 / THE CREW</span><h3>Different people, one shared world</h3><p>VELORA brings together distinct personalities, interests, and creative perspectives. The crew is not about everyone being the same; it is about making room for each person to contribute their own point of view.</p><b>PEOPLE &amp; PERSONALITIES</b></article>
-        <article class="journal-entry"><span>02 / THE WORKSHOP</span><h3>Turning ideas into experiences</h3><p>Websites, interfaces, experiments, and small concepts can all begin as rough ideas. The workshop is where those ideas are shaped, tested, refined, and turned into things people can actually explore.</p><b>CREATIVE PROCESS</b></article>
-        <article class="journal-entry"><span>03 / THE COLLECTION</span><h3>Things that inspire what we make</h3><p>Stories, games, art, music, design, and the wider internet all offer something worth discovering. Keeping track of those influences helps make the creative process richer and more personal.</p><b>INSPIRATION &amp; INTERESTS</b></article>
-        <article class="journal-entry"><span>04 / WHAT COMES NEXT</span><h3>Leave room for the unexpected</h3><p>VELORA is a growing project. New ideas, collaborations, experiments, and destinations can find their place here as they take shape. The best part is not knowing every chapter in advance.</p><b>ONGOING DISCOVERIES</b></article>
-      </div>
-    </section>
-    <aside class="journal-note"><div><h2>More pages will follow.</h2><p>This journal can grow alongside VELORA, with future notes about the crew, creative work, shared interests, and new things worth exploring.</p></div><span aria-hidden="true">✿</span></aside>
-    <footer class="journal-footer"><button id="journal-footer-back" type="button">← RETURN TO ENTRELIA</button><span>END OF CURRENT VOLUME · 001</span></footer>
-  </div>
-</section>
+<div class="journal-book-stage" id="journal-cover">
+<header class="journal-cover-bar"><button class="journal-back" id="journal-back" type="button">← BACK TO ENTRELIA</button><span>VELORA / FIELD NOTES / 001</span></header>
+<main class="journal-cover-main">
+<div class="journal-cover-copy"><span class="journal-overline">A SHARED RECORD · VOLUME ONE</span><h1 class="journal-display-title">The<br><em>Journal.</em></h1><p class="journal-description">A place for ideas, passing thoughts, discoveries, and the little details worth remembering.</p><span class="journal-edition">THE VELORA CREW EDITION · 2026</span></div>
+<div class="journal-book-wrap"><article class="journal-book" aria-label="Pink-white hardcover journal with the VELORA cherry blossom emblem"><span class="journal-book-top">VELORA · THE CREW EDITION</span>
+<svg class="journal-flower" viewBox="0 0 88 88" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><circle cx="44" cy="44" r="34" opacity=".28"/><path d="M44 12c-4 8-8 13-8 19 0 5 3 8 8 8s8-3 8-8c0-6-4-11-8-19Z"/><path d="M76 44c-8-4-13-8-19-8-5 0-8 3-8 8s3 8 8 8c6 0 11-4 19-8Z"/><path d="M44 76c4-8 8-13 8-19 0-5-3-8-8-8s-8 3-8 8c0 6 4 11 8 19Z"/><path d="M12 44c8 4 13 8 19 8 5 0 8-3 8-8s-3-8-8-8c-6 0-11 4-19 8Z"/><path d="M66.6 21.4c-8 1-14 1-18 5-4 4-4 8 0 12s8 4 12 0c4-4 4-10 6-17Z"/><path d="M21.4 66.6c1-8 1-14 5-18 4-4 8-4 12 0s4 8 0 12c-4 4-10 4-17 6Z"/><circle cx="44" cy="44" r="5"/></g><circle cx="44" cy="44" r="2" fill="currentColor"/></svg>
+<h2 class="journal-book-title">The Journal</h2><p class="journal-book-subtitle">NOTES FROM OUR SHARED WORLD</p><span class="journal-book-bottom">COLLECTED WITH CURIOSITY · 001</span></article></div>
+</main>
+<footer class="journal-cover-footer"><span>AN ONGOING COLLECTION</span><button class="journal-turn-button" id="journal-open" type="button">OPEN THE JOURNAL <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span>TURN TO PAGE 01</span></footer>
+</div>
+<div class="journal-paper-stage" id="journal-paper" aria-hidden="true" hidden>
+<header class="journal-paper-toolbar"><button class="journal-paper-back" id="journal-paper-back" type="button">← COVER</button><span>VELORA / FIELD NOTES</span><span>PAGE 01</span></header>
+<main class="journal-paper-wrap"><article class="journal-paper" aria-label="First lined page of The Journal"><div class="journal-paper-margin" aria-hidden="true"></div><div class="journal-paper-content"><p class="journal-paper-date">DECEMBER 20, 2026 · FIRST ENTRY</p><h2>A place to begin.</h2><p>Every idea starts somewhere. Sometimes it is a sketch, a passing thought, a conversation, or a small detail that refuses to leave your mind.</p><p>This journal is a space to keep those things — notes about what we make, what we discover, the stories we carry with us, and the moments that give us a new direction.</p><p>There is no perfect order to these pages. Just room to think, collect, and keep going.</p><p class="journal-signoff">— VELORA</p></div><span class="journal-page-number">01</span></article></main>
+<footer class="journal-paper-footer"><span>VELORA · THE JOURNAL</span><button id="journal-paper-next" type="button">BACK TO COVER ↑</button></footer>
+</div>
+</section>>
 
 <section id="after-enter" aria-label="VELORA team members" aria-hidden="true">
   <button class="edge-turn edge-turn-prev" id="edge-prev" type="button" aria-label="Previous teammate">
@@ -1178,7 +1185,25 @@ body{overflow-x:clip}
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
+  function showJournalCover() {
+    document.getElementById("journal-cover").hidden = false;
+    document.getElementById("journal-paper").hidden = true;
+    document.getElementById("journal-paper").setAttribute("aria-hidden", "true");
+    document.getElementById("journal-cover").setAttribute("aria-hidden", "false");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function showJournalPaper() {
+    document.getElementById("journal-cover").hidden = true;
+    document.getElementById("journal-cover").setAttribute("aria-hidden", "true");
+    document.getElementById("journal-paper").hidden = false;
+    document.getElementById("journal-paper").setAttribute("aria-hidden", "false");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    document.getElementById("journal-paper-back").focus({ preventScroll: true });
+  }
+
   function showComingSoon() {
+    showJournalCover();
     intro.style.display = "none";
     choicePage.classList.remove("visible");
     choicePage.setAttribute("aria-hidden", "true");
@@ -1231,7 +1256,9 @@ body{overflow-x:clip}
   document.getElementById("crew-choice").addEventListener("click", showProfile);
   document.getElementById("soon-choice").addEventListener("click", showComingSoon);
   document.getElementById("journal-back").addEventListener("click", showMenu);
-  document.getElementById("journal-footer-back").addEventListener("click", showMenu);
+  document.getElementById("journal-open").addEventListener("click", showJournalPaper);
+  document.getElementById("journal-paper-back").addEventListener("click", showJournalCover);
+  document.getElementById("journal-paper-next").addEventListener("click", showJournalCover);
   // Coming Soon is an internal screen; keep the browser URL at the site root.
   if (window.location.hash) {
     window.history.replaceState(null, "", window.location.pathname + window.location.search);
@@ -1243,7 +1270,10 @@ body{overflow-x:clip}
 
   document.addEventListener("keydown", (event) => {
     if (comingSoon.classList.contains("visible")) {
-      if (event.key === "Escape") showMenu();
+      if (event.key === "Escape") {
+        if (!document.getElementById("journal-paper").hidden) showJournalCover();
+        else showMenu();
+      }
       return;
     }
     if (choicePage.classList.contains("visible")) {
